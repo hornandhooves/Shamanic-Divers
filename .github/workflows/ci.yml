@@ -41,6 +41,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm exec prettier --check .
+      - name: Build web app
+        run: pnpm build
       - name: Validate curated data
         run: pnpm ingest --validate-only
       - name: SQL rule tests (schema, gating, assignment)

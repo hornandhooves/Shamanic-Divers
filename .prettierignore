@@ -2,3 +2,6 @@ src/types/database.ts
 pnpm-lock.yaml
 CLAUDE.md
 supabase/config.jsonc
+
+.next
+next-env.d.ts

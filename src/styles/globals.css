@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+ * Design tokens (single source of truth, see ADR 0003 and ADR 0004).
+ * Palette from CLAUDE.md section 3. Contrast (WCAG 2.x, computed):
+ *   abyss on sand 16.6   abyss on amber 5.6   abyss on cenote 4.8   -> OK for text
+ *   white on amber 3.2   white on cenote 3.7   cenote on sand 3.5   -> FAIL for body text (large text/UI only)
+ * Rule: text on amber and cenote surfaces is abyss, never white.
+ */
+@theme {
+  --color-abyss: #071923;
+  --color-cenote: #0d9488;
+  --color-sand: #f8f6f1;
+  --color-amber-cta: #d97706;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-sand);
+    color: var(--color-abyss);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cenote);
+    outline-offset: 2px;
+  }
+}
