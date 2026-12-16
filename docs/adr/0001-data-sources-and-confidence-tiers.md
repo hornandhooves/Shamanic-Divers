@@ -1,6 +1,6 @@
 # ADR 0001: Catalog data sources and confidence tiers
 
-- Status: Proposed (needs Delivery Manager approval)
+- Status: Accepted (2026-12-16, Delivery Manager)
 - Date: 2026-12-16
 - Related: SDW-12, SDW-13, SDW-16
 
