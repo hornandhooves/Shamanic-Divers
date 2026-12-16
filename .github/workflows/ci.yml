@@ -49,3 +49,25 @@ jobs:
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sd_test
         run: pnpm test
+
+  types-drift:
+    # Fails when src/types/database.ts no longer matches what the migrations produce.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+      - name: Start local Supabase (applies all migrations)
+        run: supabase start
+      - name: Regenerate types and compare
+        run: |
+          supabase gen types typescript --local > /tmp/database.ts
+          diff -u src/types/database.ts /tmp/database.ts || {
+            echo "::error::src/types/database.ts is out of date. Run 'pnpm types:gen' and commit the result."
+            exit 1
+          }
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop --no-backup

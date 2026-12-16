@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
+    "types:gen": "supabase gen types typescript --local > src/types/database.ts",
     "ingest": "tsx --env-file-if-exists=.env.local src/ingest/cli.ts",
     "ingest:dry": "tsx --env-file-if-exists=.env.local src/ingest/cli.ts --dry-run"
   },

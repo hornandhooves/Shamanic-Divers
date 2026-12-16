@@ -13,7 +13,7 @@ Project rules (stack, certification gating, guide assignment, languages) live in
 | `supabase/tests/`       | SQL rule tests (`001_schema_rules.test.sql`) and a Supabase stand-in for plain Postgres |
 | `data/`                 | Curated catalog and guides (YAML). See [`data/README.md`](data/README.md)               |
 | `src/ingest/`           | zod normalizer and idempotent loader (`pnpm ingest`)                                    |
-| `src/types/database.ts` | Database types (regenerate with the Supabase CLI)                                       |
+| `src/types/database.ts` | Database types (`pnpm types:gen`, checked in CI)                                        |
 | `docs/adr/`             | Architecture decision records                                                           |
 
 ## Setup
@@ -43,8 +43,10 @@ never against the hosted Supabase project.
 - **Dev project (hosted Supabase):** migrations were applied through the Supabase connector, so its migration
   history uses its own timestamps instead of the file names. Before using `supabase db push` against it, run
   `supabase migration repair` to align the history with `supabase/migrations/`.
-- **Local / CI:** plain Postgres with `supabase/tests/support/supabase_stub.sql`. A full local Supabase stack
-  (`supabase start`, needs Docker) is still to be verified.
+- **Local / CI:** SQL and ingestion tests run on plain Postgres with `supabase/tests/support/supabase_stub.sql`.
+  The full local Supabase stack (`supabase start`, needs Docker) is verified: all migrations apply on Postgres 17.
+  After any migration change run `pnpm types:gen` and commit `src/types/database.ts`; CI (`types-drift`) fails
+  if it is stale.
 - Never commit `.env*` files, database passwords or service keys.
 
 ## Data rules in one minute
