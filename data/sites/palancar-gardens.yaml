@@ -8,16 +8,17 @@ sort_order: 210
 summary:
   en: Coral pinnacles, arches and open swim-throughs on the Palancar reef, with mild current and good visibility.
 highlights:
-- Coral pinnacles and swim-throughs
-- Sea fans and sponges
-- Mild current
+  - Coral pinnacles and swim-throughs
+  - Sea fans and sponges
+  - Mild current
 verification_status: researched
 publish: false
 source_urls:
-- https://www.islandlifemexico.com/cozumel-scuba-diving-guide/
-- https://www.divessi.com/en/blog/cozumel-scuba-diving-dive-sites-2805
-- https://www.dresseldivers.com/blog/cozumel-dive-sites-spots/
-- https://cozumelscuba.com/cozumel-dive-sites
-validation_notes: Typical depth is 12 to 25 m (one operator quotes up to 40 m). Rank 2 follows the rule that profiles
+  - https://www.islandlifemexico.com/cozumel-scuba-diving-guide/
+  - https://www.divessi.com/en/blog/cozumel-scuba-diving-dive-sites-2805
+  - https://www.dresseldivers.com/blog/cozumel-dive-sites-spots/
+  - https://cozumelscuba.com/cozumel-dive-sites
+validation_notes:
+  Typical depth is 12 to 25 m (one operator quotes up to 40 m). Rank 2 follows the rule that profiles
   beyond 18 m need Advanced. Sources call the site beginner-friendly, so stakeholders may lower it to 1 if the guide
   caps depth at 18 m.

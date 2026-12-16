@@ -8,16 +8,17 @@ sort_order: 250
 summary:
   en: Photogenic reef ridge with coves and crevices, nurse sharks and turtles. Can also be dived along the wall.
 highlights:
-- Coves and crevices
-- Nurse sharks and turtles
-- Good for photography
+  - Coves and crevices
+  - Nurse sharks and turtles
+  - Good for photography
 verification_status: researched
 publish: false
 source_urls:
-- https://dive.site/es/explore/site/cedral-wall-OEkE
-- https://www.divebuddy.com/divesite/2068/paso-del-cedral-reef/
-- https://www.islandlifemexico.com/cozumel-scuba-diving-guide/
-- https://www.scubadiving.com/travel/caribbean-atlantic/dive-cozumel-veteran
-validation_notes: The reef bottoms out near 18 m but the wall variant reaches 27 m; the deeper value and rank 2
+  - https://dive.site/es/explore/site/cedral-wall-OEkE
+  - https://www.divebuddy.com/divesite/2068/paso-del-cedral-reef/
+  - https://www.islandlifemexico.com/cozumel-scuba-diving-guide/
+  - https://www.scubadiving.com/travel/caribbean-atlantic/dive-cozumel-veteran
+validation_notes:
+  The reef bottoms out near 18 m but the wall variant reaches 27 m; the deeper value and rank 2
   are stored. Sources range from novice to intermediate. Stakeholders may lower to 1 if guides run the reef-only
   profile. Moderate to strong current.
