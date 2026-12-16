@@ -1,0 +1,23 @@
+slug: tajma-ha
+name: Cenote Tajma Ha
+zone: riviera_maya
+site_type: cenote_cavern
+min_cert_rank: 1
+max_depth_m: 15
+sort_order: 120
+summary:
+  en: Popular cavern with a clear halocline and midday light shafts in the warmer months. Links to two neighbouring
+    cenotes.
+highlights:
+- Halocline
+- Light shafts (roughly March to September)
+- Connected cenotes (Sugar Bowl and Esmeralda)
+verification_status: researched
+publish: false
+source_urls:
+- https://www.scubadiving.com/scuba-diving-mexicos-tajma-ha-cenote
+- https://www.padi.com/blog/must-dive-cenotes-for-open-water-divers/
+- https://deepdarkdiving.com/en/cenote-diving/
+- https://www.nomadasaurus.com/?p=10928
+validation_notes: Cavern depth is about 15 m. PADI lists it for Open Water divers, but one account describes narrow
+  swim-throughs and changing depths. Confirm whether Open Water divers can be taken, and the buoyancy requirements.

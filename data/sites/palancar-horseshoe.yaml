@@ -1,0 +1,21 @@
+slug: palancar-horseshoe
+name: Palancar Horseshoe
+zone: cozumel
+site_type: ocean_wall
+min_cert_rank: 2
+max_depth_m: 30
+sort_order: 230
+summary:
+  en: Horseshoe-shaped notch in the reef wall with large coral heads and giant barrel sponges.
+highlights:
+- Large coral heads
+- Giant barrel sponges
+- Wall dropping into deep blue
+verification_status: researched
+publish: false
+source_urls:
+- https://divessi.com/en/mydiveguide/divesite/100768
+- https://www.thetraveler.org/palancar-reef-scuba-diving-guide-drift-walls-coral/
+- https://www.dresseldivers.com/blog/cozumel-dive-sites-spots/
+validation_notes: Typical depth is 22 to 30 m. Skill level is reported as intermediate to advanced; stored as rank
+  2. Confirm the depth limit and the current.

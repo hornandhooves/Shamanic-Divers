@@ -1,0 +1,24 @@
+slug: c53-wreck
+name: C-53 Wreck (Felipe Xicotencatl)
+zone: cozumel
+site_type: ocean_wreck
+min_cert_rank: 2
+max_depth_m: 24
+sort_order: 270
+summary:
+  en: Former naval minesweeper sunk as an artificial reef, with large openings for safe exploration and plenty of
+    marine life.
+highlights:
+- Large openings for exploration
+- Glassy sweepers and schooling fish
+- Corals and sponges growing on the hull
+verification_status: researched
+publish: false
+source_urls:
+- https://www.padi.com/us/en/blog/mexicos-best-wrecks-to-dive
+- https://reefsmartguides.com/?p=22554
+- https://www.scubadiving.com/node/29291
+- https://deepmexico.com/experiences/c-53-cozumel.php
+validation_notes: 'Depth is reported as 24 m on the seabed with the top near 10 to 14 m. Sources say Open Water
+  minimum (AAA) or Advanced recommended (operator); rank 2 is stored. Marine park rules reportedly require lights
+  and a 4:1 diver ratio for wreck entry: confirm. Occasional strong current.'

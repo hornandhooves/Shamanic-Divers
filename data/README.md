@@ -17,7 +17,11 @@ Source of truth for the catalog seed. Edit these files, open a PR, then run `pnp
   appear in the admin `pending_validation` view.
 - Prices come only from Shamanic Divers, never from public sources.
 - Write our own descriptions. Do not copy text from other sites; list what informed a record in `source_urls`.
-- When sources conflict, take the more cautious value (higher `min_cert_rank`, deeper depth) and note the conflict.
+- When reputable sources (agencies such as PADI, and dive operators) conflict, take the more cautious value (higher
+  `min_cert_rank`, deeper `max_depth_m`) and note the conflict. A single outlier from an aggregator or blog is
+  recorded in the notes but not applied.
+- Rank rule for researched sites: `min_cert_rank` 1 only when the typical profile stays within 18 m (the Open Water
+  limit), otherwise 2. Stakeholders can lower it once the guides' depth limits are confirmed.
 - A package's `min_cert_rank` is raised to its hardest site automatically.
 
 ## Commands

@@ -14,7 +14,7 @@ const real = (): SourceBundle => structuredClone(readSources(dataDir));
 describe("brochure data files", () => {
   it("normalizes with the expected counts and prices in centavos", () => {
     const data = normalize(real());
-    expect(data.sites).toHaveLength(9);
+    expect(data.sites).toHaveLength(20);
     expect(data.packages).toHaveLength(19);
     expect(data.addOns.map((a) => [a.code, a.price_cents])).toEqual([
       ["dive_computer", 20000],
@@ -48,6 +48,41 @@ describe("brochure data files", () => {
     for (const p of normalize(real()).packages) {
       if (p.slug.startsWith("adv-")) expect(p.min_cert_rank).toBe(2);
       if (p.kind === "first_dive") expect(p.min_cert_rank).toBe(0);
+    }
+  });
+});
+
+describe("researched sites", () => {
+  it("are never published, carry sources and notes, and stay within the rank rule", () => {
+    const researched = normalize(real()).sites.filter(
+      (s) => s.verification_status === "researched",
+    );
+    expect(researched).toHaveLength(11);
+    for (const s of researched) {
+      expect(s.is_published).toBe(false);
+      expect(s.source_urls.length).toBeGreaterThan(0);
+      expect(s.validation_notes).toBeTruthy();
+      if (s.max_depth_m !== null && s.max_depth_m > 18)
+        expect(s.min_cert_rank).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("covers the planned Riviera Maya and Cozumel sites", () => {
+    const slugs = new Set(normalize(real()).sites.map((s) => s.slug));
+    for (const s of [
+      "chac-mool",
+      "tajma-ha",
+      "jardin-del-eden",
+      "zapote",
+      "palancar-gardens",
+      "palancar-caves",
+      "palancar-horseshoe",
+      "santa-rosa-wall",
+      "paso-del-cedral",
+      "punta-sur",
+      "c53-wreck",
+    ]) {
+      expect(slugs.has(s), s).toBe(true);
     }
   });
 });

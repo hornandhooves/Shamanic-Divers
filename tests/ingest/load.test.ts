@@ -29,20 +29,26 @@ describe.skipIf(!url)("loader (integration)", () => {
 
   it("dry run writes nothing but still exercises every constraint", async () => {
     const report = await loadData(client, data, { dryRun: true });
-    expect(report.dive_sites.inserted).toBe(9);
+    expect(report.dive_sites.inserted).toBe(20);
     expect(await count("select count(*) n from public.dive_sites")).toBe(0);
   });
 
   it("first load inserts everything and publishes only brochure data", async () => {
     const report = await loadData(client, data);
     expect(report).toMatchObject({
-      dive_sites: { inserted: 9, updated: 0, unchanged: 0 },
+      dive_sites: { inserted: 20, updated: 0, unchanged: 0 },
       packages: { inserted: 19 },
       add_ons: { inserted: 2 },
       fees: { inserted: 1 },
       package_sites_changed: 35,
     });
     expect(await count("select count(*) n from public.packages where is_published")).toBe(19);
+    expect(await count("select count(*) n from public.dive_sites where is_published")).toBe(9);
+    expect(
+      await count(
+        "select count(*) n from public.dive_sites where verification_status = 'researched' and is_published",
+      ),
+    ).toBe(0);
     expect(await count("select count(*) n from public.fees where is_published")).toBe(0);
     expect(
       await count("select count(*) n from public.dive_sites where validation_notes is not null"),
@@ -52,7 +58,7 @@ describe.skipIf(!url)("loader (integration)", () => {
   it("is idempotent: a second run changes nothing", async () => {
     const before = await client.query("select max(updated_at) m from public.dive_sites");
     const report = await loadData(client, data);
-    expect(report.dive_sites).toEqual({ inserted: 0, updated: 0, unchanged: 9 });
+    expect(report.dive_sites).toEqual({ inserted: 0, updated: 0, unchanged: 20 });
     expect(report.packages).toEqual({ inserted: 0, updated: 0, unchanged: 19 });
     expect(report.fees).toEqual({ inserted: 0, updated: 0, unchanged: 1 });
     expect(report.package_sites_changed).toBe(0);
