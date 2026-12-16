@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { NormalizationError, normalize, type SourceBundle } from "../../src/ingest/normalize.js";
 import { readSources } from "../../src/ingest/read.js";
-import { PackageFile, SiteFile } from "../../src/ingest/schema.js";
+import { GuideFile, PackageFile, SiteFile } from "../../src/ingest/schema.js";
 
 const dataDir = fileURLToPath(new URL("../../data", import.meta.url));
 function must<T>(value: T | undefined): T {
@@ -84,6 +84,32 @@ describe("researched sites", () => {
     ]) {
       expect(slugs.has(s), s).toBe(true);
     }
+  });
+});
+
+describe("placeholder guides", () => {
+  it("are all flagged as placeholders and cover every published package in both languages", () => {
+    const data = normalize(real());
+    expect(data.guides).toHaveLength(24);
+    expect(data.guides.every((g) => g.is_placeholder)).toBe(true);
+    expect(data.warnings.filter((w) => w.includes("no active guide"))).toEqual([]);
+  });
+
+  it("warns when a published package has no eligible guide for a language", () => {
+    const b = real();
+    for (const g of b.guides) if (g.is_cave_certified) g.is_active = false;
+    const out = normalize(b);
+    expect(out.warnings.some((w) => w.includes("no active guide can take a en briefing"))).toBe(
+      true,
+    );
+  });
+
+  it("rejects non-briefing languages and duplicate slugs", () => {
+    const g = must(real().guides[0]);
+    expect(GuideFile.safeParse({ ...g, languages: ["fr"] }).success).toBe(false);
+    const b = real();
+    b.guides.push(structuredClone(g));
+    expect(() => normalize(b)).toThrow("duplicate guide slug");
   });
 });
 

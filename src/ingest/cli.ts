@@ -15,7 +15,7 @@ async function main(): Promise<void> {
   for (const w of data.warnings) console.warn(`warning: ${w}`);
   console.log(
     `validated: ${data.sites.length} sites, ${data.packages.length} packages, ` +
-      `${data.addOns.length} add-ons, ${data.fees.length} fees`,
+      `${data.addOns.length} add-ons, ${data.fees.length} fees, ${data.guides.length} guides`,
   );
   if (args.has("--validate-only")) return;
 

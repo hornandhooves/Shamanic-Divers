@@ -110,3 +110,25 @@ export const FeeFile = z
   .strict();
 export type FeeFile = z.infer<typeof FeeFile>;
 export const FeesFile = z.object({ fees: z.array(FeeFile).min(1) }).strict();
+
+export const BRIEFING_LANGUAGES = ["en", "es"] as const;
+
+/** Guides speak only the two briefing languages; the UI locales do not apply here. */
+export const GuideFile = z
+  .object({
+    slug: Slug,
+    display_name: z.string().min(1),
+    title: z.string().min(1).default("PADI Divemaster"),
+    bio: LocalizedText.optional(),
+    languages: z.array(z.enum(BRIEFING_LANGUAGES)).min(1).max(2),
+    zones: z.array(z.enum(ZONES)).min(1),
+    max_cert_rank: CertRank,
+    is_cave_certified: z.boolean().default(false),
+    assignment_weight: z.number().int().min(1).default(1),
+    is_active: z.boolean().default(true),
+    /** Fake guides for development and UAT: hidden from the public directory. */
+    is_placeholder: z.boolean(),
+  })
+  .strict();
+export type GuideFile = z.infer<typeof GuideFile>;
+export const GuidesFile = z.object({ guides: z.array(GuideFile).min(1) }).strict();

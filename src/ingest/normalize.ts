@@ -1,10 +1,11 @@
-import type { AddOnFile, FeeFile, PackageFile, SiteFile } from "./schema.js";
+import type { AddOnFile, FeeFile, GuideFile, PackageFile, SiteFile } from "./schema.js";
 
 export interface SourceBundle {
   sites: SiteFile[];
   packages: PackageFile[];
   addOns: AddOnFile[];
   fees: FeeFile[];
+  guides: GuideFile[];
 }
 
 /** Rows shaped exactly like the database columns the loader writes. */
@@ -67,11 +68,26 @@ export interface FeeRow {
   is_published: boolean;
 }
 
+export interface GuideRow {
+  slug: string;
+  display_name: string;
+  title: string;
+  bio: object | null;
+  languages: string[];
+  zones: string[];
+  max_cert_rank: number;
+  is_cave_certified: boolean;
+  assignment_weight: number;
+  is_active: boolean;
+  is_placeholder: boolean;
+}
+
 export interface NormalizedData {
   sites: SiteRow[];
   packages: PackageRow[];
   addOns: AddOnRow[];
   fees: FeeRow[];
+  guides: GuideRow[];
   /** Non-fatal adjustments the normalizer made (e.g. a package floor raised to its hardest site). */
   warnings: string[];
 }
@@ -125,6 +141,7 @@ export function normalize(bundle: SourceBundle): NormalizedData {
     ["package slug", bundle.packages.map((p) => p.slug)],
     ["add-on code", bundle.addOns.map((a) => a.code)],
     ["fee code", bundle.fees.map((f) => f.code)],
+    ["guide slug", bundle.guides.map((g) => g.slug)],
   ] as const) {
     for (const d of duplicates([...keys])) problems.push(`duplicate ${what}: ${d}`);
   }
@@ -242,6 +259,56 @@ export function normalize(bundle: SourceBundle): NormalizedData {
     };
   });
 
+  const guides: GuideRow[] = bundle.guides.map((g) => ({
+    slug: g.slug,
+    display_name: g.display_name,
+    title: g.title,
+    bio: g.bio ?? null,
+    languages: g.languages,
+    zones: g.zones,
+    max_cert_rank: g.max_cert_rank,
+    is_cave_certified: g.is_cave_certified,
+    assignment_weight: g.assignment_weight,
+    is_active: g.is_active,
+    is_placeholder: g.is_placeholder,
+  }));
+  for (const g of bundle.guides) {
+    if (g.is_cave_certified && g.max_cert_rank < 1) {
+      warnings.push(
+        `guide ${g.slug}: cave certified but max_cert_rank 0, so never eligible for cavern sites`,
+      );
+    }
+  }
+  warnings.push(...coverageWarnings(bundle, packages));
+
   if (problems.length > 0) throw new NormalizationError(problems);
-  return { sites, packages, addOns, fees, warnings };
+  return { sites, packages, addOns, fees, guides, warnings };
+}
+
+/**
+ * A booking that no active guide can take is a silent operational failure, so check coverage up front:
+ * every published package needs at least one eligible guide per briefing language.
+ * Mirrors the database hard rules (zone, max_cert_rank, cave certification, language).
+ */
+function coverageWarnings(bundle: SourceBundle, packages: PackageRow[]): string[] {
+  const out: string[] = [];
+  const siteBySlug = new Map(bundle.sites.map((s) => [s.slug, s]));
+  const active = bundle.guides.filter((g) => g.is_active);
+  for (const p of packages.filter((x) => x.is_published)) {
+    const needsCave = p.sites.some((slug) => {
+      const t = siteBySlug.get(slug)?.site_type;
+      return t === "cenote_cavern" || t === "cenote_cave" || t === "cenote_deep";
+    });
+    for (const lang of ["en", "es"] as const) {
+      const ok = active.some(
+        (g) =>
+          g.zones.includes(p.zone as GuideFile["zones"][number]) &&
+          g.max_cert_rank >= p.min_cert_rank &&
+          (!needsCave || g.is_cave_certified) &&
+          g.languages.includes(lang),
+      );
+      if (!ok) out.push(`package ${p.slug}: no active guide can take a ${lang} briefing`);
+    }
+  }
+  return out;
 }

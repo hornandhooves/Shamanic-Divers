@@ -459,4 +459,29 @@ begin
 end;
 $$;
 
+-- -----------------------------------------------------------------------------
+-- 8. Placeholder guides stay off the public site
+-- -----------------------------------------------------------------------------
+do $$
+declare b uuid;
+begin
+  insert into public.guides (slug, display_name, languages, zones, max_cert_rank, is_placeholder)
+    values ('t-ph', 'Placeholder', '{en}', '{tulum}', 1, true),
+           ('t-real', 'Real', '{en}', '{tulum}', 1, false);
+  perform pg_temp.expect((select not is_placeholder from public.guides where slug = 't-real'), 'guides are real by default');
+  perform pg_temp.expect(pg_temp.count_as($q$ select count(*) from public.guide_public_profiles where slug in ('t-ph', 't-real') $q$, 'anon') = 1,
+    'the public guide directory shows only non-placeholder guides');
+  insert into public.dive_sites (slug, name, zone, site_type, min_cert_rank, summary, is_published, verification_status)
+    values ('t-ph-site', 'PH', 'tulum', 'ocean_reef', 0, '{"en":"x"}', true, 'brochure');
+  insert into public.packages (slug, name, kind, zone, tank_count, min_cert_rank, price_cents, is_published, verification_status)
+    values ('t-ph-pkg', '{"en":"x"}', 'certified_dive', 'tulum', 2, 1, 100, true, 'brochure');
+  insert into public.package_sites (package_id, site_id)
+    select p.id, s.id from public.packages p, public.dive_sites s where p.slug = 't-ph-pkg' and s.slug = 't-ph-site';
+  -- Create the booking in its own statement: STABLE functions cannot see rows inserted by the same statement.
+  b := pg_temp.mk_booking((select id from public.packages where slug = 't-ph-pkg'), 'en', current_date + 400, 1, 1::smallint);
+  perform pg_temp.expect((select count(*) from public.eligible_guides(b) e where e.slug = 't-ph') = 1,
+    'placeholder guides remain assignable so the engine can be tested');
+end;
+$$;
+
 rollback;

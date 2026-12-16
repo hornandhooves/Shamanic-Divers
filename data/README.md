@@ -2,12 +2,12 @@
 
 Source of truth for the catalog seed. Edit these files, open a PR, then run `pnpm ingest` (see below).
 
-| Path | Content |
-| --- | --- |
-| `sites/*.yaml` | One dive site per file |
+| Path            | Content                                                        |
+| --------------- | -------------------------------------------------------------- |
+| `sites/*.yaml`  | One dive site per file                                         |
 | `packages.yaml` | Tour packages (price in whole MXN; the loader stores centavos) |
-| `add-ons.yaml` | Dive Computer and GoPro |
-| `fees.yaml` | Mandatory per-zone fees (Cozumel marine park placeholder) |
+| `add-ons.yaml`  | Dive Computer and GoPro                                        |
+| `fees.yaml`     | Mandatory per-zone fees (Cozumel marine park placeholder)      |
 
 ## Rules
 

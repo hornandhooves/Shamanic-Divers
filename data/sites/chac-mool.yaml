@@ -6,21 +6,23 @@ min_cert_rank: 1
 max_depth_m: 15
 sort_order: 110
 summary:
-  en: Wide, light-filled cavern system connected to Kukulkan, with beams of light, a halocline and fossils. Cavern
+  en:
+    Wide, light-filled cavern system connected to Kukulkan, with beams of light, a halocline and fossils. Cavern
     route only.
 highlights:
-- Light beams
-- Halocline
-- Fossils and large formations
-- Two connected cenotes (Chac Mool and Kukulkan)
+  - Light beams
+  - Halocline
+  - Fossils and large formations
+  - Two connected cenotes (Chac Mool and Kukulkan)
 verification_status: researched
 publish: false
 source_urls:
-- https://www.padi.com/blog/must-dive-cenotes-for-open-water-divers/
-- https://www.wetravel.com/trips/2-dives-in-chac-mool-wild-playa-35029689
-- https://www.scuba.com/blog/scuba-dive-destinations/cenotes-the-underwater-caves-of-the-riviera-maya-mexico/
-- https://deepdarkdiving.com/en/cenote-diving/
-- https://scubatulum11.rezdy.com/526099/chacmol-kukulkan?iframe=1
-validation_notes: Sources disagree on depth (6 to 15 m for the cavern; Kukulkan up to 21 m); the deepest value is
+  - https://www.padi.com/blog/must-dive-cenotes-for-open-water-divers/
+  - https://www.wetravel.com/trips/2-dives-in-chac-mool-wild-playa-35029689
+  - https://www.scuba.com/blog/scuba-dive-destinations/cenotes-the-underwater-caves-of-the-riviera-maya-mexico/
+  - https://deepdarkdiving.com/en/cenote-diving/
+  - https://scubatulum11.rezdy.com/526099/chacmol-kukulkan?iframe=1
+validation_notes:
+  Sources disagree on depth (6 to 15 m for the cavern; Kukulkan up to 21 m); the deepest value is
   stored. Most operators require Open Water. One operator checks buoyancy first. Confirm the dive plan, the route,
   and whether a buoyancy check applies. Entry rules are set by the landowner.
