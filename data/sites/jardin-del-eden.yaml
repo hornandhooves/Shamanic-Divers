@@ -1,0 +1,24 @@
+slug: jardin-del-eden
+name: Jardin del Eden (Ponderosa)
+zone: riviera_maya
+site_type: cenote_cavern
+min_cert_rank: 1
+max_depth_m: 15
+sort_order: 130
+summary:
+  en: Large open pool in the jungle with a cavern area, light beams and varied passages. Often used for courses.
+highlights:
+- Light beams
+- Freshwater fish and turtles
+- Varied passages and rooms
+verification_status: researched
+publish: false
+source_urls:
+- https://travel.padi.com/dive-site/mexico/jardin-del-eden
+- https://www.padi.com/blog/must-dive-cenotes-for-open-water-divers/
+- https://www.divebuddy.com/divesite/6476/cenote-ponderosa-aka-jardin-del-eden-mexico
+- https://deepdarkdiving.com/en/cenote-diving/
+- https://diveplannerpro.com/spots/mx/mexico/mexico-jardin-del-eden
+validation_notes: PADI and an operator list this for Open Water divers (depth 12 to 15 m). One aggregator rates
+  it advanced; that outlier is not applied. Confirm the classification (open or cavern) and the rank. A cenote_cavern
+  site requires a cave-certified guide.

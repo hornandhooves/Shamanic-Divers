@@ -1,0 +1,25 @@
+slug: punta-sur
+name: Punta Sur (Devil's Throat)
+zone: cozumel
+site_type: ocean_wall
+min_cert_rank: 2
+max_depth_m: 40
+sort_order: 260
+summary:
+  en: Deep wall at the southern tip with tunnels and the Devil's Throat swim-through. Strong current. Advanced divers
+    only.
+highlights:
+- Devil's Throat swim-through
+- Deep wall and tunnels
+- Cathedral cavern
+- Eagle rays and turtles
+verification_status: researched
+publish: false
+source_urls:
+- https://www.padi.com/dive-site/mexico/punta-sur/
+- https://cozumeldivecenter.rezdy.com/678579/punta-sur-2-tank-dive
+- https://www.divebuddy.com/divesite/1626/punta-sur-mexico/
+- https://www.scubadiving.com/travel/caribbean-atlantic/dive-cozumel-veteran
+validation_notes: 'Advanced Open Water required by operators. The Devil''s Throat runs from about 24 to 38 m (some
+  sources up to 43 m); depth stored is the 40 m recreational limit. It is a narrow overhead passage: confirm the
+  guide requirements and whether the site should be restricted. Strong current.'

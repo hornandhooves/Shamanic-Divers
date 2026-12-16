@@ -1,0 +1,23 @@
+slug: palancar-caves
+name: Palancar Caves
+zone: cozumel
+site_type: ocean_reef
+min_cert_rank: 2
+max_depth_m: 37
+sort_order: 220
+summary:
+  en: Multi-level drift dive through coral tunnels and swim-throughs in the middle of the Palancar reef.
+highlights:
+- Coral tunnels and swim-throughs
+- Large coral structures
+- Drift dive
+verification_status: researched
+publish: false
+source_urls:
+- https://www.islandlifemexico.com/cozumel-scuba-diving-guide/
+- https://divessi.com/en/mydiveguide/divesite/283311
+- https://www.dresseldivers.com/blog/cozumel-dive-sites-spots/
+- https://www.thetraveler.org/palancar-reef-scuba-diving-guide-drift-walls-coral/
+validation_notes: 'Depth range is 12 to 37 m (most dives end near 25 m); the deepest value is stored. Despite the
+  name these are reef swim-throughs, not cave diving: confirm no cave-guide requirement. Confirm the current and
+  the dive plan.'

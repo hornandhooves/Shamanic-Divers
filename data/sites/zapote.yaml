@@ -1,0 +1,22 @@
+slug: zapote
+name: Cenote Zapote (Hells Bells)
+zone: riviera_maya
+site_type: cenote_deep
+min_cert_rank: 2
+max_depth_m: 60
+sort_order: 140
+summary:
+  en: Deep sinkhole famous for the Hells Bells formations in the sulfide layer. Experienced advanced divers only.
+highlights:
+- Hells Bells formations
+- Sulfide layer
+- Steep descent through an hourglass-shaped sinkhole
+verification_status: researched
+publish: false
+source_urls:
+- https://travel.padi.com/dive-trip/yucatan-peninsula/cenote-zapote-maravilla-cavern-dives-18359
+- https://scubatulum11.rezdy.com/486414/zapote-maravilla?iframe=1
+- https://www.scubadiving.com/say-hello-to-hells-bells-worlds-largest-collection-living-stalactites
+validation_notes: Site depth is about 50 to 60 m; operators plan 30 to 40 m. The deepest value is stored. Advanced
+  Open Water and prior experience required. Confirm the plan depth limit. The cave-guide rule for deep cenotes is
+  a default that stakeholders must validate.

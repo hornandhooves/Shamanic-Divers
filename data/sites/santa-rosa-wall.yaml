@@ -1,0 +1,22 @@
+slug: santa-rosa-wall
+name: Santa Rosa Wall
+zone: cozumel
+site_type: ocean_wall
+min_cert_rank: 2
+max_depth_m: 40
+sort_order: 240
+summary:
+  en: Classic Cozumel wall drift with tunnels through the reef and frequent turtles, rays and nurse sharks.
+highlights:
+- Drift along a deep wall
+- Tunnels through the reef
+- Turtles, rays and nurse sharks
+verification_status: researched
+publish: false
+source_urls:
+- https://travel.padi.com/dive-site/mexico/santa-rosa-wall-2/
+- https://www.divebuddy.com/divesite/2016/santa-rosa-wall/
+- https://cozumelscuba.com/cozumel-dive-sites
+- https://www.islandlifemexico.com/cozumel-scuba-diving-guide/
+validation_notes: Skill level conflicts across sources (intermediate to advanced). The wall runs 15 to 40 m; the
+  deepest value and rank 2 are stored. Confirm the depth limit the guides apply and the current.
