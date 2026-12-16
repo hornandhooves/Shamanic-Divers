@@ -1,6 +1,6 @@
 # ADR 0002: Accepted Supabase security advisor findings
 
-- Status: Proposed (needs Delivery Manager approval)
+- Status: Accepted (2026-12-16, Delivery Manager)
 - Date: 2026-12-16
 - Related: SDW-4, SDW-16
 
