@@ -1,0 +1,14 @@
+slug: tulum-reef
+name: Tulum Reef
+zone: tulum
+site_type: ocean_reef
+min_cert_rank: 0
+sort_order: 90
+summary:
+  en: Shallow Caribbean reef dive off the Tulum coast, with warm water and abundant marine life.
+highlights:
+  - Caribbean marine life
+verification_status: brochure
+publish: true
+validation_notes: >-
+  The brochure lists "Reef" without a site name or depth. Confirm the actual reef sites used and the maximum depth.

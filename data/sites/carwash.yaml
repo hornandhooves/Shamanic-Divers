@@ -1,0 +1,19 @@
+slug: carwash
+name: Cenote Carwash
+zone: tulum
+site_type: cenote_cavern
+min_cert_rank: 1
+max_depth_m: 15
+sort_order: 30
+summary:
+  en: Photogenic cenote with rock formations, beautiful light and plenty of life.
+highlights:
+  - Stalactites, stalagmites and columns
+  - Turtles and aquatic plants
+  - Summer microalgae light effect
+  - Excellent for photography
+verification_status: brochure
+publish: true
+validation_notes: >-
+  Classified as cenote_cavern (cave-certified guide required). Public sources say the cave section is for cave
+  divers only; confirm the route used on tours.

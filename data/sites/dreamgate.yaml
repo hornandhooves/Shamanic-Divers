@@ -1,0 +1,18 @@
+slug: dreamgate
+name: Cenote Dreamgate
+zone: tulum
+site_type: cenote_cavern
+min_cert_rank: 2
+max_depth_m: 9
+sort_order: 60
+summary:
+  en: Part of the Sac Actun system and one of the most decorated caverns in the area, with fragile formations.
+highlights:
+  - Stalactites, stalagmites and columns
+  - Sac Actun system
+requires_buoyancy_check: true
+buoyancy_notice:
+  en: Very delicate environment. Divers must demonstrate good buoyancy control and the Divemaster must approve the dive. We recommend booking it after one or two dives with us.
+verification_status: brochure
+publish: true
+validation_notes: Confirm the buoyancy sign-off process (who approves, and how it is recorded).

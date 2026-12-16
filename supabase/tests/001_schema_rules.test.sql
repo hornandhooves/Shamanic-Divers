@@ -428,4 +428,35 @@ begin
 end;
 $$;
 
+-- -----------------------------------------------------------------------------
+-- 7. Fees (e.g. Cozumel marine park placeholder)
+-- -----------------------------------------------------------------------------
+do $$
+declare
+  admin_id uuid := '00000000-0000-0000-0000-0000000000a1';
+  c1 uuid := '00000000-0000-0000-0000-0000000000c1';
+begin
+  insert into public.fees (code, name, zone, amount_cents, basis, validation_notes)
+    values ('t_park', '{"en":"Park fee"}', 'cozumel', 22500, 'per_diver_per_day', 'Confirm amount and inclusion');
+  perform pg_temp.expect((select verification_status = 'researched' and not is_published and included_in_package is null
+    from public.fees where code = 't_park'), 'a new fee defaults to researched, unpublished, inclusion undecided');
+  perform pg_temp.expect(pg_temp.sqlstate_of($q$ update public.fees set is_published = true where code = 't_park' $q$) = '23514',
+    'a researched fee cannot be published');
+  perform pg_temp.expect(pg_temp.sqlstate_of($q$ update public.fees set verification_status = 'client_verified', is_published = true where code = 't_park' $q$) = '23514',
+    'a verified fee cannot be published while its inclusion is undecided');
+  perform pg_temp.expect(pg_temp.sqlstate_of($q$ update public.fees set verification_status = 'client_verified', included_in_package = false, is_published = true where code = 't_park' $q$) is null,
+    'a verified fee with a decided inclusion can be published');
+  perform pg_temp.expect(pg_temp.count_as($q$ select count(*) from public.fees $q$, 'anon') = 1, 'a published fee is world-readable');
+  update public.fees set is_published = false, verification_status = 'researched' where code = 't_park';
+  perform pg_temp.expect(pg_temp.count_as($q$ select count(*) from public.fees $q$, 'anon') = 0, 'an unpublished fee is hidden from anon');
+  perform pg_temp.expect(pg_temp.count_as($q$ select count(*) from public.fees $q$, 'authenticated', admin_id) = 1, 'admins see unpublished fees');
+  perform pg_temp.expect(pg_temp.count_as($q$ select count(*) from public.pending_validation where entity = 'fee' $q$, 'authenticated', admin_id) = 1,
+    'pending fees appear on the admin checklist');
+  perform pg_temp.expect(pg_temp.count_as($q$ select count(*) from public.pending_validation where entity = 'fee' $q$, 'authenticated', c1) = 0,
+    'customers cannot see the checklist');
+  perform pg_temp.expect(pg_temp.sqlstate_of($q$ insert into public.fees (code, name, amount_cents, basis) values ('x', '{"en":"x"}', 1, 'weekly') $q$) = '23514',
+    'fee basis is restricted');
+end;
+$$;
+
 rollback;

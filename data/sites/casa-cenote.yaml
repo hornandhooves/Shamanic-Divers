@@ -1,0 +1,18 @@
+slug: casa-cenote
+name: Casa Cenote
+zone: tulum
+site_type: cenote_open
+min_cert_rank: 0
+max_depth_m: 6
+sort_order: 10
+summary:
+  en: Shallow, crystal-clear open cenote beside the sea. The gentlest introduction to diving in Tulum.
+highlights:
+  - Crystal-clear water
+  - Mangrove light effects
+  - Turtle, ray and manatee skeletons
+verification_status: brochure
+publish: true
+validation_notes: >-
+  The brochure also describes a cavern section. Classified cenote_open because this is the Discover Scuba site;
+  confirm, since the type decides whether a cave-certified guide is required.

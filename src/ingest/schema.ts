@@ -1,0 +1,112 @@
+import { z } from "zod";
+
+/** Zones, site types and statuses mirror the Postgres enums in supabase/migrations. */
+export const ZONES = ["tulum", "riviera_maya", "cozumel"] as const;
+export const SITE_TYPES = [
+  "cenote_open",
+  "cenote_cavern",
+  "cenote_cave",
+  "cenote_deep",
+  "ocean_reef",
+  "ocean_wall",
+  "ocean_drift",
+  "ocean_wreck",
+] as const;
+export const VERIFICATION_STATUSES = ["brochure", "researched", "client_verified"] as const;
+export const PACKAGE_KINDS = ["first_dive", "certified_dive"] as const;
+export const FEE_BASES = ["per_diver", "per_diver_per_day", "per_booking"] as const;
+
+export type SiteType = (typeof SITE_TYPES)[number];
+export type VerificationStatus = (typeof VERIFICATION_STATUSES)[number];
+
+/** UI has 5 locales; `en` is mandatory and is the fallback. */
+export const LocalizedText = z
+  .object({
+    en: z.string().min(1),
+    es: z.string().min(1).optional(),
+    fr: z.string().min(1).optional(),
+    de: z.string().min(1).optional(),
+    ru: z.string().min(1).optional(),
+  })
+  .strict();
+export type LocalizedText = z.infer<typeof LocalizedText>;
+
+const Slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug must be kebab-case");
+const Code = z.string().regex(/^[a-z0-9_]+$/, "code must be snake_case");
+const CertRank = z.number().int().min(0).max(3);
+const Url = z.string().url();
+
+/** Fields shared by every record that can be published. */
+const Provenance = {
+  verification_status: z.enum(VERIFICATION_STATUSES),
+  /** Whether the loader should publish this row when it first inserts it. */
+  publish: z.boolean().default(false),
+  source_urls: z.array(Url).default([]),
+  validation_notes: z.string().min(1).optional(),
+};
+
+export const SiteFile = z
+  .object({
+    slug: Slug,
+    name: z.string().min(1),
+    zone: z.enum(ZONES),
+    site_type: z.enum(SITE_TYPES),
+    min_cert_rank: CertRank,
+    max_depth_m: z.number().positive().max(999.9).optional(),
+    summary: LocalizedText,
+    description: LocalizedText.optional(),
+    highlights: z.array(z.string().min(1)).default([]),
+    requires_buoyancy_check: z.boolean().default(false),
+    buoyancy_notice: LocalizedText.optional(),
+    sort_order: z.number().int().default(0),
+    ...Provenance,
+  })
+  .strict();
+export type SiteFile = z.infer<typeof SiteFile>;
+
+export const PackageFile = z
+  .object({
+    slug: Slug,
+    name: LocalizedText,
+    description: LocalizedText.optional(),
+    kind: z.enum(PACKAGE_KINDS),
+    zone: z.enum(ZONES),
+    tank_count: z.number().int().min(1).max(3),
+    /** Declared floor; the normalizer raises it to the hardest site and the kind minimum. */
+    min_cert_rank: CertRank.default(0),
+    price_mxn: z.number().int().nonnegative(),
+    sites: z.array(Slug).min(1),
+    sort_order: z.number().int().default(0),
+    ...Provenance,
+  })
+  .strict();
+export type PackageFile = z.infer<typeof PackageFile>;
+export const PackagesFile = z.object({ packages: z.array(PackageFile).min(1) }).strict();
+
+export const AddOnFile = z
+  .object({
+    code: Code,
+    name: LocalizedText,
+    description: LocalizedText.optional(),
+    price_mxn: z.number().int().nonnegative(),
+    requires_filming_notice: z.boolean().default(false),
+  })
+  .strict();
+export type AddOnFile = z.infer<typeof AddOnFile>;
+export const AddOnsFile = z.object({ add_ons: z.array(AddOnFile).min(1) }).strict();
+
+export const FeeFile = z
+  .object({
+    code: Code,
+    name: LocalizedText,
+    description: LocalizedText.optional(),
+    zone: z.enum(ZONES).optional(),
+    amount_mxn: z.number().nonnegative(),
+    basis: z.enum(FEE_BASES),
+    /** Omit while the client has not decided. */
+    included_in_package: z.boolean().optional(),
+    ...Provenance,
+  })
+  .strict();
+export type FeeFile = z.infer<typeof FeeFile>;
+export const FeesFile = z.object({ fees: z.array(FeeFile).min(1) }).strict();

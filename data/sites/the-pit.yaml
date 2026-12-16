@@ -1,0 +1,17 @@
+slug: the-pit
+name: El Pit
+zone: tulum
+site_type: cenote_deep
+min_cert_rank: 2
+sort_order: 40
+summary:
+  en: One of Tulum's two deep cenotes, for advanced divers only. Famous for its halocline, sulfur cloud and light beams.
+highlights:
+  - Halocline between 12 and 18 m
+  - Hydrogen sulfide cloud at 30 m
+  - Light beams reaching the cloud
+verification_status: brochure
+publish: true
+validation_notes: >-
+  Maximum planned depth is not stated in the brochure, so it is left empty. The cave-guide requirement for deep
+  cenotes is a default rule that goes beyond the original spec: stakeholders to validate.
