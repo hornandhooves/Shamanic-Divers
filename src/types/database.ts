@@ -407,6 +407,7 @@ export type Database = {
           last_assigned_at: string | null
           created_at: string
           updated_at: string
+          is_placeholder: boolean
         }
         Insert: {
           id?: string
@@ -426,6 +427,7 @@ export type Database = {
           last_assigned_at?: string | null
           created_at?: string
           updated_at?: string
+          is_placeholder?: boolean
         }
         Update: {
           id?: string
@@ -445,6 +447,7 @@ export type Database = {
           last_assigned_at?: string | null
           created_at?: string
           updated_at?: string
+          is_placeholder?: boolean
         }
         Relationships: [
           { foreignKeyName: "guides_max_cert_rank_fkey"; columns: ["max_cert_rank"]; isOneToOne: false; referencedRelation: "cert_levels"; referencedColumns: ["rank"] },

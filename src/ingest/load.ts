@@ -12,6 +12,7 @@ export interface LoadReport {
   add_ons: TableReport;
   fees: TableReport;
   packages: TableReport;
+  guides: TableReport;
   /** Package-site links inserted or reordered (removals are not counted). */
   package_sites_changed: number;
   /** Rows the client already verified: the loader never overwrites them. */
@@ -115,6 +116,28 @@ const FEE_SPEC: TableSpec = {
     { name: "included_in_package", type: "boolean" },
     { name: "verification_status", type: "public.verification_status" },
     { name: "is_published", type: "boolean" },
+  ],
+};
+
+const GUIDE_SPEC: TableSpec = {
+  table: "guides",
+  key: "slug",
+  hasVerification: false,
+  content: [
+    { name: "display_name", type: "text" },
+    { name: "title", type: "text" },
+    { name: "bio", type: "jsonb", kind: "json" },
+    { name: "languages", type: "public.briefing_language[]" },
+    { name: "zones", type: "public.zone_code[]" },
+    { name: "max_cert_rank", type: "smallint" },
+    { name: "is_cave_certified", type: "boolean" },
+    { name: "assignment_weight", type: "smallint" },
+  ],
+  // Activation and the placeholder flag are operational decisions (admin onboarding replaces placeholders),
+  // and the round-robin counters are owned by the database: the loader never rewrites any of them.
+  insertOnly: [
+    { name: "is_active", type: "boolean" },
+    { name: "is_placeholder", type: "boolean" },
   ],
 };
 
@@ -226,6 +249,7 @@ export async function loadData(
     add_ons: emptyReport(),
     fees: emptyReport(),
     packages: emptyReport(),
+    guides: emptyReport(),
     package_sites_changed: 0,
     protected: [],
     dryRun,
@@ -255,6 +279,7 @@ export async function loadData(
     ];
 
     report.dive_sites = await upsert(client, SITE_SPEC, data.sites, protSites);
+    report.guides = await upsert(client, GUIDE_SPEC, data.guides, []);
     report.add_ons = await upsert(client, ADD_ON_SPEC, data.addOns, []);
     report.fees = await upsert(client, FEE_SPEC, data.fees, protFees);
     report.packages = await upsert(client, PACKAGE_SPEC, data.packages, protPackages);

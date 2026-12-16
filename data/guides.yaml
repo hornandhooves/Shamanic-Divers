@@ -1,0 +1,356 @@
+# FAKE guides for development and UAT. Hidden from the public directory (is_placeholder).
+# Replace with real Divemasters before launch.
+guides:
+- slug: placeholder-guide-01
+  display_name: Placeholder Guide 01
+  title: PADI Instructor
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  - es
+  zones:
+  - tulum
+  - riviera_maya
+  max_cert_rank: 3
+  is_cave_certified: true
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-02
+  display_name: Placeholder Guide 02
+  title: PADI Instructor
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  - es
+  zones:
+  - tulum
+  - riviera_maya
+  max_cert_rank: 3
+  is_cave_certified: true
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-03
+  display_name: Placeholder Guide 03
+  title: PADI Instructor
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - es
+  zones:
+  - tulum
+  - riviera_maya
+  max_cert_rank: 3
+  is_cave_certified: true
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-04
+  display_name: Placeholder Guide 04
+  title: PADI Instructor
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  zones:
+  - tulum
+  - riviera_maya
+  max_cert_rank: 3
+  is_cave_certified: true
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-05
+  display_name: Placeholder Guide 05
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  - es
+  zones:
+  - tulum
+  max_cert_rank: 2
+  is_cave_certified: true
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-06
+  display_name: Placeholder Guide 06
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - es
+  zones:
+  - tulum
+  max_cert_rank: 2
+  is_cave_certified: true
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-07
+  display_name: Placeholder Guide 07
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  zones:
+  - tulum
+  max_cert_rank: 2
+  is_cave_certified: true
+  assignment_weight: 2
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-08
+  display_name: Placeholder Guide 08
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  zones:
+  - tulum
+  - riviera_maya
+  max_cert_rank: 2
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-09
+  display_name: Placeholder Guide 09
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - es
+  zones:
+  - tulum
+  - riviera_maya
+  max_cert_rank: 2
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-10
+  display_name: Placeholder Guide 10
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  - es
+  zones:
+  - tulum
+  max_cert_rank: 1
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-11
+  display_name: Placeholder Guide 11
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - es
+  zones:
+  - tulum
+  max_cert_rank: 1
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-12
+  display_name: Placeholder Guide 12
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  zones:
+  - tulum
+  max_cert_rank: 1
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-13
+  display_name: Placeholder Guide 13
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  - es
+  zones:
+  - riviera_maya
+  max_cert_rank: 2
+  is_cave_certified: true
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-14
+  display_name: Placeholder Guide 14
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - es
+  zones:
+  - riviera_maya
+  max_cert_rank: 1
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-15
+  display_name: Placeholder Guide 15
+  title: PADI Instructor
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  - es
+  zones:
+  - cozumel
+  max_cert_rank: 3
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-16
+  display_name: Placeholder Guide 16
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  zones:
+  - cozumel
+  max_cert_rank: 2
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-17
+  display_name: Placeholder Guide 17
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - es
+  zones:
+  - cozumel
+  max_cert_rank: 2
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-18
+  display_name: Placeholder Guide 18
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  - es
+  zones:
+  - cozumel
+  max_cert_rank: 2
+  is_cave_certified: false
+  assignment_weight: 2
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-19
+  display_name: Placeholder Guide 19
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  zones:
+  - cozumel
+  max_cert_rank: 1
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-20
+  display_name: Placeholder Guide 20
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - es
+  zones:
+  - cozumel
+  max_cert_rank: 1
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-21
+  display_name: Placeholder Guide 21
+  title: PADI Instructor
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  - es
+  zones:
+  - cozumel
+  - tulum
+  max_cert_rank: 3
+  is_cave_certified: true
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-22
+  display_name: Placeholder Guide 22
+  title: PADI Instructor
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  zones:
+  - cozumel
+  max_cert_rank: 3
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-23
+  display_name: Placeholder Guide 23
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - en
+  zones:
+  - tulum
+  - cozumel
+  max_cert_rank: 2
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true
+- slug: placeholder-guide-24
+  display_name: Placeholder Guide 24
+  title: PADI Divemaster
+  bio:
+    en: Placeholder profile used for development and UAT. Replace with a real Divemaster before launch.
+  languages:
+  - es
+  zones:
+  - riviera_maya
+  - tulum
+  max_cert_rank: 2
+  is_cave_certified: false
+  assignment_weight: 1
+  is_active: true
+  is_placeholder: true

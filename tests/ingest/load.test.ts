@@ -22,7 +22,7 @@ describe.skipIf(!url)("loader (integration)", () => {
     data = normalize(readSources(dataDir));
     await client.connect();
     await client.query(
-      "truncate public.package_sites, public.packages, public.dive_sites, public.fees, public.add_ons cascade",
+      "truncate public.package_sites, public.packages, public.dive_sites, public.fees, public.add_ons, public.guides cascade",
     );
   });
   afterAll(() => client.end());
@@ -40,6 +40,7 @@ describe.skipIf(!url)("loader (integration)", () => {
       packages: { inserted: 19 },
       add_ons: { inserted: 2 },
       fees: { inserted: 1 },
+      guides: { inserted: 24 },
       package_sites_changed: 35,
     });
     expect(await count("select count(*) n from public.packages where is_published")).toBe(19);
@@ -61,6 +62,7 @@ describe.skipIf(!url)("loader (integration)", () => {
     expect(report.dive_sites).toEqual({ inserted: 0, updated: 0, unchanged: 20 });
     expect(report.packages).toEqual({ inserted: 0, updated: 0, unchanged: 19 });
     expect(report.fees).toEqual({ inserted: 0, updated: 0, unchanged: 1 });
+    expect(report.guides).toEqual({ inserted: 0, updated: 0, unchanged: 24 });
     expect(report.package_sites_changed).toBe(0);
     const after = await client.query("select max(updated_at) m from public.dive_sites");
     expect(after.rows[0]).toEqual(before.rows[0]);
@@ -86,6 +88,41 @@ describe.skipIf(!url)("loader (integration)", () => {
       "select public.package_min_cert_rank(id) r from public.packages where slug = 'adv-pit-dos-ojos'",
     );
     expect(gated.rows[0]?.r).toBe(2);
+  });
+
+  it("hides placeholder guides publicly, yet every published package can be assigned in both languages", async () => {
+    expect(await count("select count(*) n from public.guide_public_profiles")).toBe(0);
+    const gaps = await client.query<{ slug: string; lang: string }>(`
+      select p.slug, l.lang
+      from public.packages p cross join (values ('en'), ('es')) as l(lang)
+      where p.is_published and not exists (
+        select 1 from public.guides g
+        where g.is_active and p.zone = any (g.zones)
+          and g.max_cert_rank >= public.package_min_cert_rank(p.id)
+          and (not public.package_requires_cave_guide(p.id) or g.is_cave_certified)
+          and l.lang::public.briefing_language = any (g.languages))`);
+    expect(gaps.rows).toEqual([]);
+  });
+
+  it("never rewrites guide activation or the round-robin counters", async () => {
+    await client.query(
+      "update public.guides set is_active = false, assigned_count = 7, is_placeholder = false where slug = 'placeholder-guide-01'",
+    );
+    const changed = structuredClone(data);
+    const g = changed.guides.find((x) => x.slug === "placeholder-guide-01");
+    if (!g) throw new Error("fixture missing");
+    g.display_name = "Renamed";
+    const report = await loadData(client, changed);
+    expect(report.guides.updated).toBe(1);
+    const row = await client.query(
+      "select display_name, is_active, assigned_count, is_placeholder from public.guides where slug = 'placeholder-guide-01'",
+    );
+    expect(row.rows[0]).toEqual({
+      display_name: "Renamed",
+      is_active: false,
+      assigned_count: 7,
+      is_placeholder: false,
+    });
   });
 
   it("updates changed content but never touches status, publish state or fee decisions", async () => {
