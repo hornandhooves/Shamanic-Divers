@@ -297,6 +297,68 @@ export type Database = {
           { foreignKeyName: "dive_sites_verified_by_fkey"; columns: ["verified_by"]; isOneToOne: false; referencedRelation: "auth.users"; referencedColumns: ["id"] }
         ]
       }
+      fees: {
+        Row: {
+          id: string
+          code: string
+          name: Json
+          description: Json | null
+          zone: Database["public"]["Enums"]["zone_code"] | null
+          amount_cents: number
+          currency: string
+          basis: string
+          included_in_package: boolean | null
+          verification_status: Database["public"]["Enums"]["verification_status"]
+          source_urls: string[]
+          validation_notes: string | null
+          verified_at: string | null
+          verified_by: string | null
+          is_published: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          code: string
+          name: Json
+          description?: Json | null
+          zone?: Database["public"]["Enums"]["zone_code"] | null
+          amount_cents: number
+          currency?: string
+          basis: string
+          included_in_package?: boolean | null
+          verification_status?: Database["public"]["Enums"]["verification_status"]
+          source_urls?: string[]
+          validation_notes?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
+          is_published?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          code?: string
+          name?: Json
+          description?: Json | null
+          zone?: Database["public"]["Enums"]["zone_code"] | null
+          amount_cents?: number
+          currency?: string
+          basis?: string
+          included_in_package?: boolean | null
+          verification_status?: Database["public"]["Enums"]["verification_status"]
+          source_urls?: string[]
+          validation_notes?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
+          is_published?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          { foreignKeyName: "fees_verified_by_fkey"; columns: ["verified_by"]; isOneToOne: false; referencedRelation: "auth.users"; referencedColumns: ["id"] }
+        ]
+      }
       guide_time_off: {
         Row: {
           id: string

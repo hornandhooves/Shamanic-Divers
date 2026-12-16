@@ -1,0 +1,12 @@
+add_ons:
+  - code: dive_computer
+    name:
+      en: Dive Computer
+    price_mxn: 200
+  - code: gopro
+    name:
+      en: GoPro Camera + SD Card
+    description:
+      en: Rental camera with special lighting. The SD card is included.
+    price_mxn: 250
+    requires_filming_notice: true

@@ -1,0 +1,19 @@
+slug: taak-bi-ha
+name: Cenote Taak Bi Ha
+zone: tulum
+site_type: cenote_cavern
+min_cert_rank: 2
+sort_order: 80
+summary:
+  en: A wide gallery beneath an air-filled bat cave, where light enters through holes in the roof like laser beams in summer.
+highlights:
+  - Bat cave gallery
+  - Summer light beams
+requires_buoyancy_check: true
+buoyancy_notice:
+  en: Delicate, dark cavern with a sandy bottom that needs good stability. Advanced certification and good buoyancy control are required.
+verification_status: brochure
+publish: true
+validation_notes: >-
+  The brochure only names Dreamgate for buoyancy approval. The flag is applied here by default because the project
+  rules list this site as delicate; stakeholders to confirm.

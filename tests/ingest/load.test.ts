@@ -1,0 +1,138 @@
+import { Client } from "pg";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { loadData } from "../../src/ingest/load.js";
+import { normalize, type NormalizedData } from "../../src/ingest/normalize.js";
+import { readSources } from "../../src/ingest/read.js";
+
+/**
+ * Integration test against a real Postgres that has the migrations applied (stub or Supabase local).
+ * Skipped unless TEST_DATABASE_URL is set. It truncates the catalog tables, so never point it at real data.
+ */
+const url = process.env["TEST_DATABASE_URL"];
+const dataDir = new URL("../../data", import.meta.url).pathname;
+
+describe.skipIf(!url)("loader (integration)", () => {
+  const client = new Client({ connectionString: url });
+  let data: NormalizedData;
+
+  const count = async (sql: string): Promise<number> =>
+    Number((await client.query<{ n: string }>(sql)).rows[0]?.n);
+
+  beforeAll(async () => {
+    data = normalize(readSources(dataDir));
+    await client.connect();
+    await client.query(
+      "truncate public.package_sites, public.packages, public.dive_sites, public.fees, public.add_ons cascade",
+    );
+  });
+  afterAll(() => client.end());
+
+  it("dry run writes nothing but still exercises every constraint", async () => {
+    const report = await loadData(client, data, { dryRun: true });
+    expect(report.dive_sites.inserted).toBe(9);
+    expect(await count("select count(*) n from public.dive_sites")).toBe(0);
+  });
+
+  it("first load inserts everything and publishes only brochure data", async () => {
+    const report = await loadData(client, data);
+    expect(report).toMatchObject({
+      dive_sites: { inserted: 9, updated: 0, unchanged: 0 },
+      packages: { inserted: 19 },
+      add_ons: { inserted: 2 },
+      fees: { inserted: 1 },
+      package_sites_changed: 35,
+    });
+    expect(await count("select count(*) n from public.packages where is_published")).toBe(19);
+    expect(await count("select count(*) n from public.fees where is_published")).toBe(0);
+    expect(
+      await count("select count(*) n from public.dive_sites where validation_notes is not null"),
+    ).toBeGreaterThan(0);
+  });
+
+  it("is idempotent: a second run changes nothing", async () => {
+    const before = await client.query("select max(updated_at) m from public.dive_sites");
+    const report = await loadData(client, data);
+    expect(report.dive_sites).toEqual({ inserted: 0, updated: 0, unchanged: 9 });
+    expect(report.packages).toEqual({ inserted: 0, updated: 0, unchanged: 19 });
+    expect(report.fees).toEqual({ inserted: 0, updated: 0, unchanged: 1 });
+    expect(report.package_sites_changed).toBe(0);
+    const after = await client.query("select max(updated_at) m from public.dive_sites");
+    expect(after.rows[0]).toEqual(before.rows[0]);
+  });
+
+  it("derives the guide and filming rules from the site type", async () => {
+    const rows = await client.query<{
+      slug: string;
+      requires_cave_guide: boolean;
+      filming_allowed: boolean;
+    }>("select slug, requires_cave_guide, filming_allowed from public.dive_sites");
+    const bySlug = Object.fromEntries(rows.rows.map((r) => [r.slug, r]));
+    expect(bySlug["tulum-reef"]).toMatchObject({
+      requires_cave_guide: false,
+      filming_allowed: true,
+    });
+    expect(bySlug["casa-cenote"]).toMatchObject({
+      requires_cave_guide: false,
+      filming_allowed: false,
+    });
+    expect(bySlug["angelita"]).toMatchObject({ requires_cave_guide: true, filming_allowed: false });
+    const gated = await client.query<{ r: number }>(
+      "select public.package_min_cert_rank(id) r from public.packages where slug = 'adv-pit-dos-ojos'",
+    );
+    expect(gated.rows[0]?.r).toBe(2);
+  });
+
+  it("updates changed content but never touches status, publish state or fee decisions", async () => {
+    const changed = structuredClone(data);
+    const site = changed.sites.find((s) => s.slug === "carwash");
+    if (!site) throw new Error("fixture missing");
+    site.max_depth_m = 16;
+    site.verification_status = "researched"; // a file edit must not demote a published row
+    site.is_published = false;
+    await client.query(
+      "update public.fees set included_in_package = false where code = 'cozumel_marine_park'",
+    );
+
+    const report = await loadData(client, changed);
+    expect(report.dive_sites.updated).toBe(1);
+    const row = await client.query(
+      "select max_depth_m, verification_status, is_published from public.dive_sites where slug = 'carwash'",
+    );
+    expect(row.rows[0]).toEqual({
+      max_depth_m: "16.0",
+      verification_status: "brochure",
+      is_published: true,
+    });
+    const fee = await client.query(
+      "select included_in_package from public.fees where code = 'cozumel_marine_park'",
+    );
+    expect(fee.rows[0]).toEqual({ included_in_package: false });
+  });
+
+  it("protects rows the client has already verified", async () => {
+    await client.query(
+      "update public.dive_sites set verification_status = 'client_verified' where slug = 'dreamgate'",
+    );
+    const changed = structuredClone(data);
+    const site = changed.sites.find((s) => s.slug === "dreamgate");
+    if (!site) throw new Error("fixture missing");
+    site.max_depth_m = 12;
+
+    const report = await loadData(client, changed);
+    expect(report.protected).toContain("dive_sites:dreamgate");
+    const row = await client.query(
+      "select max_depth_m from public.dive_sites where slug = 'dreamgate'",
+    );
+    expect(row.rows[0]).toEqual({ max_depth_m: "9.0" });
+  });
+
+  it("rolls back everything when the database rejects a row", async () => {
+    await client.query("truncate public.package_sites, public.packages, public.dive_sites cascade");
+    const bad = structuredClone(data);
+    const pkg = bad.packages[3];
+    if (!pkg) throw new Error("fixture missing");
+    pkg.sites = ["no-such-site"]; // passes shape checks, fails the foreign-key insert
+    await expect(loadData(client, bad)).rejects.toThrow("unknown site");
+    expect(await count("select count(*) n from public.dive_sites")).toBe(0);
+  });
+});

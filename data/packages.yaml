@@ -1,0 +1,264 @@
+packages:
+  - slug: first-casa-cenote
+    name:
+      en: "Casa Cenote"
+    kind: first_dive
+    zone: tulum
+    tank_count: 1
+    min_cert_rank: 0
+    price_mxn: 2600
+    sort_order: 10
+    sites:
+      - casa-cenote
+    verification_status: brochure
+    publish: true
+  - slug: first-casa-cenote-reef
+    name:
+      en: "Casa Cenote & Reef"
+    kind: first_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 0
+    price_mxn: 3200
+    sort_order: 20
+    sites:
+      - casa-cenote
+      - tulum-reef
+    verification_status: brochure
+    publish: true
+  - slug: ow-reef
+    name:
+      en: "Reef"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 1
+    price_mxn: 2800
+    sort_order: 30
+    sites:
+      - tulum-reef
+    verification_status: brochure
+    publish: true
+  - slug: ow-dos-ojos
+    name:
+      en: "Dos Ojos (Both Lines)"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 1
+    price_mxn: 3000
+    sort_order: 40
+    sites:
+      - dos-ojos
+    verification_status: brochure
+    publish: true
+  - slug: ow-casa-cenote-reef
+    name:
+      en: "Casa Cenote & Reef"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 1
+    price_mxn: 3000
+    sort_order: 50
+    sites:
+      - casa-cenote
+      - tulum-reef
+    verification_status: brochure
+    publish: true
+  - slug: ow-casa-cenote-carwash
+    name:
+      en: "Casa Cenote & Carwash"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 1
+    price_mxn: 3000
+    sort_order: 60
+    sites:
+      - casa-cenote
+      - carwash
+    verification_status: brochure
+    publish: true
+  - slug: ow-casa-cenote-dos-ojos
+    name:
+      en: "Casa Cenote & Dos Ojos"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 1
+    price_mxn: 3200
+    sort_order: 70
+    sites:
+      - casa-cenote
+      - dos-ojos
+    verification_status: brochure
+    publish: true
+  - slug: ow-casa-cenote-dos-ojos-3t
+    name:
+      en: "Casa Cenote & Dos Ojos (3 Tanks)"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 3
+    min_cert_rank: 1
+    price_mxn: 3800
+    sort_order: 80
+    sites:
+      - casa-cenote
+      - dos-ojos
+    verification_status: brochure
+    publish: true
+  - slug: adv-angelita-carwash
+    name:
+      en: "Angelita & Carwash"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 2
+    price_mxn: 3500
+    sort_order: 90
+    sites:
+      - angelita
+      - carwash
+    verification_status: brochure
+    publish: true
+  - slug: adv-angelita-dreamgate
+    name:
+      en: "Angelita & Dreamgate"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 2
+    price_mxn: 3500
+    sort_order: 100
+    sites:
+      - angelita
+      - dreamgate
+    verification_status: brochure
+    publish: true
+  - slug: adv-angelita-casa-cenote
+    name:
+      en: "Angelita & Casa Cenote"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 2
+    price_mxn: 3500
+    sort_order: 110
+    sites:
+      - angelita
+      - casa-cenote
+    verification_status: brochure
+    publish: true
+  - slug: adv-taak-bi-luum-taak-bi-ha
+    name:
+      en: "Taak Bi Luum & Taak Bi Ha"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 2
+    price_mxn: 3200
+    sort_order: 120
+    sites:
+      - taak-bi-luum
+      - taak-bi-ha
+    verification_status: brochure
+    publish: true
+  - slug: adv-taak-bi-luum-dreamgate
+    name:
+      en: "Taak Bi Luum & Dreamgate"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 2
+    price_mxn: 3300
+    sort_order: 130
+    sites:
+      - taak-bi-luum
+      - dreamgate
+    verification_status: brochure
+    publish: true
+  - slug: adv-taak-bi-ha-dreamgate
+    name:
+      en: "Taak Bi Ha & Dreamgate"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 2
+    price_mxn: 3200
+    sort_order: 140
+    sites:
+      - taak-bi-ha
+      - dreamgate
+    verification_status: brochure
+    publish: true
+  - slug: adv-pit-taak-bi-luum
+    name:
+      en: "El Pit & Taak Bi Luum"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 2
+    price_mxn: 3500
+    sort_order: 150
+    sites:
+      - the-pit
+      - taak-bi-luum
+    verification_status: brochure
+    publish: true
+  - slug: adv-pit-taak-bi-ha
+    name:
+      en: "El Pit & Taak Bi Ha"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 2
+    price_mxn: 3500
+    sort_order: 160
+    sites:
+      - the-pit
+      - taak-bi-ha
+    verification_status: brochure
+    publish: true
+  - slug: adv-pit-dreamgate
+    name:
+      en: "El Pit & Dreamgate"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 2
+    price_mxn: 3500
+    sort_order: 170
+    sites:
+      - the-pit
+      - dreamgate
+    verification_status: brochure
+    publish: true
+  - slug: adv-pit-dos-ojos
+    name:
+      en: "El Pit & Dos Ojos"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 2
+    min_cert_rank: 2
+    price_mxn: 3500
+    sort_order: 180
+    sites:
+      - the-pit
+      - dos-ojos
+    verification_status: brochure
+    publish: true
+  - slug: adv-pit-dos-ojos-3t
+    name:
+      en: "El Pit & Dos Ojos (3 Tanks)"
+    kind: certified_dive
+    zone: tulum
+    tank_count: 3
+    min_cert_rank: 2
+    price_mxn: 4000
+    sort_order: 190
+    sites:
+      - the-pit
+      - dos-ojos
+    verification_status: brochure
+    publish: true

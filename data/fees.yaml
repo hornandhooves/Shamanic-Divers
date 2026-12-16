@@ -1,0 +1,14 @@
+fees:
+  - code: cozumel_marine_park
+    name:
+      en: Cozumel Marine Park fee
+    zone: cozumel
+    amount_mxn: 225
+    basis: per_diver_per_day
+    verification_status: researched
+    publish: false
+    source_urls:
+      - https://cozumeldivehub.com
+    validation_notes: >-
+      PLACEHOLDER from a public directory. Confirm the amount and whether it is included in Cozumel package prices
+      or charged separately (included_in_package is deliberately left undecided).

@@ -1,0 +1,19 @@
+slug: angelita
+name: Cenote Angelita
+zone: tulum
+site_type: cenote_deep
+min_cert_rank: 2
+max_depth_m: 55
+sort_order: 50
+summary:
+  en: One of the most unusual dives in the world, with a sulfur cloud and a fallen-tree island. Advanced divers only.
+highlights:
+  - Hydrogen sulfide cloud about 3 m thick at 30 m
+  - Halocline at 30 m
+  - Fallen trees rising through the cloud
+verification_status: brochure
+publish: true
+validation_notes: >-
+  The site is 55 m deep but the brochure plan stays above 35 m. Typical Advanced Open Water guidance is 30 m, so
+  confirm that rank 2 is enough for the 35 m plan. The cave-guide requirement for deep cenotes is a default rule:
+  stakeholders to validate.

@@ -1,0 +1,17 @@
+slug: dos-ojos
+name: Dos Ojos
+zone: tulum
+site_type: cenote_cavern
+min_cert_rank: 1
+sort_order: 20
+summary:
+  en: Popular, easy-to-read cavern with clear water and stunning geology. Suited to beginners and experienced divers alike.
+highlights:
+  - Fish and freshwater shrimp
+  - Underground geology
+  - Bat cave
+verification_status: brochure
+publish: true
+validation_notes: >-
+  Classified as cenote_cavern, so a cave-certified guide is required. Confirm the classification and the maximum
+  depth (not stated in the brochure; Open Water divers are limited to 18 m).
