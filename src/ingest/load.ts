@@ -1,5 +1,5 @@
 import type { Client } from "pg";
-import type { NormalizedData, PackageRow } from "./normalize.js";
+import type { GuideRow, NormalizedData, PackageRow } from "./normalize.js";
 
 export interface TableReport {
   inserted: number;
@@ -15,6 +15,8 @@ export interface LoadReport {
   guides: TableReport;
   /** Package-site links inserted or reordered (removals are not counted). */
   package_sites_changed: number;
+  /** Guide-zone links inserted or removed. */
+  guide_zones_changed: number;
   /** Rows the client already verified: the loader never overwrites them. */
   protected: string[];
   dryRun: boolean;
@@ -44,7 +46,7 @@ const SITE_SPEC: TableSpec = {
   hasVerification: true,
   content: [
     { name: "name", type: "text" },
-    { name: "zone", type: "public.zone_code" },
+    { name: "zone", type: "text" },
     { name: "site_type", type: "public.dive_site_type" },
     { name: "min_cert_rank", type: "smallint" },
     { name: "max_depth_m", type: "numeric" },
@@ -71,7 +73,7 @@ const PACKAGE_SPEC: TableSpec = {
     { name: "name", type: "jsonb", kind: "json" },
     { name: "description", type: "jsonb", kind: "json" },
     { name: "kind", type: "public.package_kind" },
-    { name: "zone", type: "public.zone_code" },
+    { name: "zone", type: "text" },
     { name: "tank_count", type: "smallint" },
     { name: "min_cert_rank", type: "smallint" },
     { name: "price_cents", type: "integer" },
@@ -105,7 +107,7 @@ const FEE_SPEC: TableSpec = {
   content: [
     { name: "name", type: "jsonb", kind: "json" },
     { name: "description", type: "jsonb", kind: "json" },
-    { name: "zone", type: "public.zone_code" },
+    { name: "zone", type: "text" },
     { name: "amount_cents", type: "integer" },
     { name: "basis", type: "text" },
     { name: "source_urls", type: "text[]" },
@@ -128,7 +130,6 @@ const GUIDE_SPEC: TableSpec = {
     { name: "title", type: "text" },
     { name: "bio", type: "jsonb", kind: "json" },
     { name: "languages", type: "public.briefing_language[]" },
-    { name: "zones", type: "public.zone_code[]" },
     { name: "max_cert_rank", type: "smallint" },
     { name: "is_cave_certified", type: "boolean" },
     { name: "assignment_weight", type: "smallint" },
@@ -197,6 +198,44 @@ async function verifiedKeys(
   return res.rows.map((r) => r.k);
 }
 
+/** Fails with a readable message when files reference a zone that is not in the `zones` table. */
+async function assertZonesExist(client: Client, data: NormalizedData): Promise<void> {
+  const used = new Set<string>([
+    ...data.sites.map((s) => s.zone),
+    ...data.packages.map((p) => p.zone),
+    ...data.fees.flatMap((f) => (f.zone ? [f.zone] : [])),
+    ...data.guides.flatMap((g) => g.zones),
+  ]);
+  if (used.size === 0) return;
+  const res = await client.query<{ code: string }>(
+    "select code from public.zones where code = any($1::text[])",
+    [[...used]],
+  );
+  const known = new Set(res.rows.map((r) => r.code));
+  const missing = [...used].filter((code) => !known.has(code)).sort();
+  if (missing.length > 0)
+    throw new Error(
+      `unknown zone(s): ${missing.join(", ")}. Add the zone to the zones table before loading content for it.`,
+    );
+}
+
+/** Makes guide_zones match the file: inserts missing links and removes links the file no longer lists. */
+async function syncGuideZones(client: Client, guide: GuideRow): Promise<number> {
+  const removed = await client.query(
+    `delete from public.guide_zones gz using public.guides g
+     where g.id = gz.guide_id and g.slug = $1 and gz.zone_code <> all($2::text[])`,
+    [guide.slug, guide.zones],
+  );
+  const added = await client.query(
+    `insert into public.guide_zones (guide_id, zone_code)
+     select g.id, z from public.guides g, unnest($2::text[]) as z
+     where g.slug = $1
+     on conflict do nothing`,
+    [guide.slug, guide.zones],
+  );
+  return (removed.rowCount ?? 0) + (added.rowCount ?? 0);
+}
+
 async function syncPackageSites(client: Client, pkg: PackageRow): Promise<number> {
   const found = await client.query<{ id: string }>(
     "select id from public.packages where slug = $1",
@@ -251,6 +290,7 @@ export async function loadData(
     packages: emptyReport(),
     guides: emptyReport(),
     package_sites_changed: 0,
+    guide_zones_changed: 0,
     protected: [],
     dryRun,
   };
@@ -278,8 +318,11 @@ export async function loadData(
       ...protFees.map((k) => `fees:${k}`),
     ];
 
+    await assertZonesExist(client, data);
     report.dive_sites = await upsert(client, SITE_SPEC, data.sites, protSites);
     report.guides = await upsert(client, GUIDE_SPEC, data.guides, []);
+    for (const guide of data.guides)
+      report.guide_zones_changed += await syncGuideZones(client, guide);
     report.add_ons = await upsert(client, ADD_ON_SPEC, data.addOns, []);
     report.fees = await upsert(client, FEE_SPEC, data.fees, protFees);
     report.packages = await upsert(client, PACKAGE_SPEC, data.packages, protPackages);

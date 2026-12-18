@@ -1,7 +1,15 @@
 import type { NextResponse } from "next/server";
 import { createPublicSupabase } from "@/lib/supabase/public";
-import { badRequest, fromError, notFound, ok, parseCatalogQuery, parseSlug } from "./http";
-import { listPackages, listSites } from "./queries";
+import {
+  badRequest,
+  fromError,
+  notFound,
+  ok,
+  parseCatalogQuery,
+  parseSlug,
+  rejected,
+} from "./http";
+import { listPackages, listSites, listZones } from "./queries";
 
 /**
  * Request handlers for the public catalog API (/api/v1/catalog). Route files only forward to these.
@@ -11,15 +19,16 @@ import { listPackages, listSites } from "./queries";
 
 export async function listPackagesHandler(request: Request): Promise<NextResponse> {
   const parsed = parseCatalogQuery(new URL(request.url).searchParams);
-  if (!parsed.ok) return badRequest(parsed.message);
-  const { cert, locale, site } = parsed.query;
+  if (!parsed.ok) return rejected(parsed);
+  const { cert, locale, site, zone } = parsed.query;
   try {
     const items = await listPackages(createPublicSupabase(), {
       cert,
       locale,
       ...(site !== undefined ? { siteSlug: site } : {}),
+      ...(zone !== undefined ? { zone } : {}),
     });
-    return ok({ cert, locale, items });
+    return ok({ cert, locale, zone: zone ?? null, items });
   } catch (error) {
     return fromError(error);
   }
@@ -32,7 +41,7 @@ export async function packageDetailHandler(
   const slug = parseSlug(rawSlug);
   if (slug === null) return badRequest("Invalid slug.");
   const parsed = parseCatalogQuery(new URL(request.url).searchParams);
-  if (!parsed.ok) return badRequest(parsed.message);
+  if (!parsed.ok) return rejected(parsed);
   const { cert, locale } = parsed.query;
   try {
     const [item] = await listPackages(createPublicSupabase(), { cert, locale, packageSlug: slug });
@@ -44,11 +53,15 @@ export async function packageDetailHandler(
 
 export async function listSitesHandler(request: Request): Promise<NextResponse> {
   const parsed = parseCatalogQuery(new URL(request.url).searchParams);
-  if (!parsed.ok) return badRequest(parsed.message);
-  const { cert, locale } = parsed.query;
+  if (!parsed.ok) return rejected(parsed);
+  const { cert, locale, zone } = parsed.query;
   try {
-    const items = await listSites(createPublicSupabase(), { cert, locale });
-    return ok({ cert, locale, items });
+    const items = await listSites(createPublicSupabase(), {
+      cert,
+      locale,
+      ...(zone !== undefined ? { zone } : {}),
+    });
+    return ok({ cert, locale, zone: zone ?? null, items });
   } catch (error) {
     return fromError(error);
   }
@@ -58,7 +71,7 @@ export async function siteDetailHandler(request: Request, rawSlug: string): Prom
   const slug = parseSlug(rawSlug);
   if (slug === null) return badRequest("Invalid slug.");
   const parsed = parseCatalogQuery(new URL(request.url).searchParams);
-  if (!parsed.ok) return badRequest(parsed.message);
+  if (!parsed.ok) return rejected(parsed);
   const { cert, locale } = parsed.query;
   try {
     const [item] = await listSites(createPublicSupabase(), { cert, locale, siteSlug: slug });
@@ -76,14 +89,32 @@ export async function sitePackagesHandler(
   const slug = parseSlug(rawSlug);
   if (slug === null) return badRequest("Invalid slug.");
   const parsed = parseCatalogQuery(new URL(request.url).searchParams);
-  if (!parsed.ok) return badRequest(parsed.message);
-  const { cert, locale } = parsed.query;
+  if (!parsed.ok) return rejected(parsed);
+  const { cert, locale, zone } = parsed.query;
   try {
     const client = createPublicSupabase();
     const [site] = await listSites(client, { cert, locale, siteSlug: slug });
     if (!site) return notFound("Site not found.");
-    const items = await listPackages(client, { cert, locale, siteSlug: slug });
+    const items = await listPackages(client, {
+      cert,
+      locale,
+      siteSlug: slug,
+      ...(zone !== undefined ? { zone } : {}),
+    });
     return ok({ cert, locale, site: site.slug, items });
+  } catch (error) {
+    return fromError(error);
+  }
+}
+
+/** Published zones: the data behind the zone switcher. Adding an area needs no code change. */
+export async function listZonesHandler(request: Request): Promise<NextResponse> {
+  const parsed = parseCatalogQuery(new URL(request.url).searchParams);
+  if (!parsed.ok) return rejected(parsed);
+  const { locale } = parsed.query;
+  try {
+    const items = await listZones(createPublicSupabase(), { locale });
+    return ok({ locale, items });
   } catch (error) {
     return fromError(error);
   }

@@ -137,14 +137,14 @@ isOneToOne: false
                   ]
                 },"dive_sites": {
                   Row: {
-                    "buoyancy_notice": Json | null,"created_at": string,"description": Json | null,"filming_allowed": boolean | null,"highlights": (string)[],"id": string,"is_cenote": boolean | null,"is_published": boolean,"max_depth_m": number | null,"min_cert_rank": number,"name": string,"requires_buoyancy_check": boolean,"requires_cave_guide": boolean | null,"site_type": Database["public"]['Enums']["dive_site_type"],"slug": string,"sort_order": number,"source_urls": (string)[],"summary": NonNullable<Json>,"updated_at": string,"validation_notes": string | null,"verification_status": Database["public"]['Enums']["verification_status"],"verified_at": string | null,"verified_by": string | null,"zone": Database["public"]['Enums']["zone_code"]
+                    "buoyancy_notice": Json | null,"created_at": string,"description": Json | null,"filming_allowed": boolean | null,"highlights": (string)[],"id": string,"is_cenote": boolean | null,"is_published": boolean,"max_depth_m": number | null,"min_cert_rank": number,"name": string,"requires_buoyancy_check": boolean,"requires_cave_guide": boolean | null,"site_type": Database["public"]['Enums']["dive_site_type"],"slug": string,"sort_order": number,"source_urls": (string)[],"summary": NonNullable<Json>,"updated_at": string,"validation_notes": string | null,"verification_status": Database["public"]['Enums']["verification_status"],"verified_at": string | null,"verified_by": string | null,"zone": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "buoyancy_notice"?: Json | null,"created_at"?: string,"description"?: Json | null,"filming_allowed"?: never,"highlights"?: (string)[],"id"?: string,"is_cenote"?: never,"is_published"?: boolean,"max_depth_m"?: number | null,"min_cert_rank": number,"name": string,"requires_buoyancy_check"?: boolean,"requires_cave_guide"?: never,"site_type": Database["public"]['Enums']["dive_site_type"],"slug": string,"sort_order"?: number,"source_urls"?: (string)[],"summary": NonNullable<Json>,"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone": Database["public"]['Enums']["zone_code"]
+                    "buoyancy_notice"?: Json | null,"created_at"?: string,"description"?: Json | null,"filming_allowed"?: never,"highlights"?: (string)[],"id"?: string,"is_cenote"?: never,"is_published"?: boolean,"max_depth_m"?: number | null,"min_cert_rank": number,"name": string,"requires_buoyancy_check"?: boolean,"requires_cave_guide"?: never,"site_type": Database["public"]['Enums']["dive_site_type"],"slug": string,"sort_order"?: number,"source_urls"?: (string)[],"summary": NonNullable<Json>,"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone": string
                   }
                   Update: {
-                    "buoyancy_notice"?: Json | null,"created_at"?: string,"description"?: Json | null,"filming_allowed"?: never,"highlights"?: (string)[],"id"?: string,"is_cenote"?: never,"is_published"?: boolean,"max_depth_m"?: number | null,"min_cert_rank"?: number,"name"?: string,"requires_buoyancy_check"?: boolean,"requires_cave_guide"?: never,"site_type"?: Database["public"]['Enums']["dive_site_type"],"slug"?: string,"sort_order"?: number,"source_urls"?: (string)[],"summary"?: NonNullable<Json>,"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone"?: Database["public"]['Enums']["zone_code"]
+                    "buoyancy_notice"?: Json | null,"created_at"?: string,"description"?: Json | null,"filming_allowed"?: never,"highlights"?: (string)[],"id"?: string,"is_cenote"?: never,"is_published"?: boolean,"max_depth_m"?: number | null,"min_cert_rank"?: number,"name"?: string,"requires_buoyancy_check"?: boolean,"requires_cave_guide"?: never,"site_type"?: Database["public"]['Enums']["dive_site_type"],"slug"?: string,"sort_order"?: number,"source_urls"?: (string)[],"summary"?: NonNullable<Json>,"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone"?: string
                   }
                   Relationships: [
                     {
@@ -153,21 +153,33 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "cert_levels"
       referencedColumns: ["rank"]
+    },{
+      foreignKeyName: "dive_sites_zone_fkey"
+      columns: ["zone"]
+isOneToOne: false
+      referencedRelation: "zones"
+      referencedColumns: ["code"]
     }
                   ]
                 },"fees": {
                   Row: {
-                    "amount_cents": number,"basis": string,"code": string,"created_at": string,"currency": string,"description": Json | null,"id": string,"included_in_package": boolean | null,"is_published": boolean,"name": NonNullable<Json>,"source_urls": (string)[],"updated_at": string,"validation_notes": string | null,"verification_status": Database["public"]['Enums']["verification_status"],"verified_at": string | null,"verified_by": string | null,"zone": Database["public"]['Enums']["zone_code"] | null
+                    "amount_cents": number,"basis": string,"code": string,"created_at": string,"currency": string,"description": Json | null,"id": string,"included_in_package": boolean | null,"is_published": boolean,"name": NonNullable<Json>,"source_urls": (string)[],"updated_at": string,"validation_notes": string | null,"verification_status": Database["public"]['Enums']["verification_status"],"verified_at": string | null,"verified_by": string | null,"zone": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount_cents": number,"basis": string,"code": string,"created_at"?: string,"currency"?: string,"description"?: Json | null,"id"?: string,"included_in_package"?: boolean | null,"is_published"?: boolean,"name": NonNullable<Json>,"source_urls"?: (string)[],"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone"?: Database["public"]['Enums']["zone_code"] | null
+                    "amount_cents": number,"basis": string,"code": string,"created_at"?: string,"currency"?: string,"description"?: Json | null,"id"?: string,"included_in_package"?: boolean | null,"is_published"?: boolean,"name": NonNullable<Json>,"source_urls"?: (string)[],"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone"?: string | null
                   }
                   Update: {
-                    "amount_cents"?: number,"basis"?: string,"code"?: string,"created_at"?: string,"currency"?: string,"description"?: Json | null,"id"?: string,"included_in_package"?: boolean | null,"is_published"?: boolean,"name"?: NonNullable<Json>,"source_urls"?: (string)[],"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone"?: Database["public"]['Enums']["zone_code"] | null
+                    "amount_cents"?: number,"basis"?: string,"code"?: string,"created_at"?: string,"currency"?: string,"description"?: Json | null,"id"?: string,"included_in_package"?: boolean | null,"is_published"?: boolean,"name"?: NonNullable<Json>,"source_urls"?: (string)[],"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone"?: string | null
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "fees_zone_fkey"
+      columns: ["zone"]
+isOneToOne: false
+      referencedRelation: "zones"
+      referencedColumns: ["code"]
+    }
                   ]
                 },"guide_time_off": {
                   Row: {
@@ -195,16 +207,48 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"guides": {
+                },"guide_zones": {
                   Row: {
-                    "assigned_count": number,"assignment_weight": number,"bio": Json | null,"created_at": string,"display_name": string,"id": string,"is_active": boolean,"is_cave_certified": boolean,"is_placeholder": boolean,"languages": (Database["public"]['Enums']["briefing_language"])[],"last_assigned_at": string | null,"max_cert_rank": number,"photo_path": string | null,"profile_id": string | null,"slug": string,"title": string,"updated_at": string,"zones": (Database["public"]['Enums']["zone_code"])[]
+                    "guide_id": string,"zone_code": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "assigned_count"?: number,"assignment_weight"?: number,"bio"?: Json | null,"created_at"?: string,"display_name": string,"id"?: string,"is_active"?: boolean,"is_cave_certified"?: boolean,"is_placeholder"?: boolean,"languages": (Database["public"]['Enums']["briefing_language"])[],"last_assigned_at"?: string | null,"max_cert_rank": number,"photo_path"?: string | null,"profile_id"?: string | null,"slug": string,"title"?: string,"updated_at"?: string,"zones": (Database["public"]['Enums']["zone_code"])[]
+                    "guide_id": string,"zone_code": string
                   }
                   Update: {
-                    "assigned_count"?: number,"assignment_weight"?: number,"bio"?: Json | null,"created_at"?: string,"display_name"?: string,"id"?: string,"is_active"?: boolean,"is_cave_certified"?: boolean,"is_placeholder"?: boolean,"languages"?: (Database["public"]['Enums']["briefing_language"])[],"last_assigned_at"?: string | null,"max_cert_rank"?: number,"photo_path"?: string | null,"profile_id"?: string | null,"slug"?: string,"title"?: string,"updated_at"?: string,"zones"?: (Database["public"]['Enums']["zone_code"])[]
+                    "guide_id"?: string,"zone_code"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "guide_zones_guide_id_fkey"
+      columns: ["guide_id"]
+isOneToOne: false
+      referencedRelation: "guide_public_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "guide_zones_guide_id_fkey"
+      columns: ["guide_id"]
+isOneToOne: false
+      referencedRelation: "guides"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "guide_zones_zone_code_fkey"
+      columns: ["zone_code"]
+isOneToOne: false
+      referencedRelation: "zones"
+      referencedColumns: ["code"]
+    }
+                  ]
+                },"guides": {
+                  Row: {
+                    "assigned_count": number,"assignment_weight": number,"bio": Json | null,"created_at": string,"display_name": string,"id": string,"is_active": boolean,"is_cave_certified": boolean,"is_placeholder": boolean,"languages": (Database["public"]['Enums']["briefing_language"])[],"last_assigned_at": string | null,"max_cert_rank": number,"photo_path": string | null,"profile_id": string | null,"slug": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assigned_count"?: number,"assignment_weight"?: number,"bio"?: Json | null,"created_at"?: string,"display_name": string,"id"?: string,"is_active"?: boolean,"is_cave_certified"?: boolean,"is_placeholder"?: boolean,"languages": (Database["public"]['Enums']["briefing_language"])[],"last_assigned_at"?: string | null,"max_cert_rank": number,"photo_path"?: string | null,"profile_id"?: string | null,"slug": string,"title"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "assigned_count"?: number,"assignment_weight"?: number,"bio"?: Json | null,"created_at"?: string,"display_name"?: string,"id"?: string,"is_active"?: boolean,"is_cave_certified"?: boolean,"is_placeholder"?: boolean,"languages"?: (Database["public"]['Enums']["briefing_language"])[],"last_assigned_at"?: string | null,"max_cert_rank"?: number,"photo_path"?: string | null,"profile_id"?: string | null,"slug"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -249,14 +293,14 @@ isOneToOne: false
                   ]
                 },"packages": {
                   Row: {
-                    "created_at": string,"currency": string,"description": Json | null,"id": string,"is_published": boolean,"kind": Database["public"]['Enums']["package_kind"],"min_cert_rank": number,"name": NonNullable<Json>,"price_cents": number,"slug": string,"sort_order": number,"source_urls": (string)[],"tank_count": number,"updated_at": string,"validation_notes": string | null,"verification_status": Database["public"]['Enums']["verification_status"],"verified_at": string | null,"verified_by": string | null,"zone": Database["public"]['Enums']["zone_code"]
+                    "created_at": string,"currency": string,"description": Json | null,"id": string,"is_published": boolean,"kind": Database["public"]['Enums']["package_kind"],"min_cert_rank": number,"name": NonNullable<Json>,"pickup_time": string | null,"price_cents": number,"slug": string,"sort_order": number,"source_urls": (string)[],"tank_count": number,"updated_at": string,"validation_notes": string | null,"verification_status": Database["public"]['Enums']["verification_status"],"verified_at": string | null,"verified_by": string | null,"zone": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"currency"?: string,"description"?: Json | null,"id"?: string,"is_published"?: boolean,"kind": Database["public"]['Enums']["package_kind"],"min_cert_rank": number,"name": NonNullable<Json>,"price_cents": number,"slug": string,"sort_order"?: number,"source_urls"?: (string)[],"tank_count": number,"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone": Database["public"]['Enums']["zone_code"]
+                    "created_at"?: string,"currency"?: string,"description"?: Json | null,"id"?: string,"is_published"?: boolean,"kind": Database["public"]['Enums']["package_kind"],"min_cert_rank": number,"name": NonNullable<Json>,"pickup_time"?: string | null,"price_cents": number,"slug": string,"sort_order"?: number,"source_urls"?: (string)[],"tank_count": number,"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone": string
                   }
                   Update: {
-                    "created_at"?: string,"currency"?: string,"description"?: Json | null,"id"?: string,"is_published"?: boolean,"kind"?: Database["public"]['Enums']["package_kind"],"min_cert_rank"?: number,"name"?: NonNullable<Json>,"price_cents"?: number,"slug"?: string,"sort_order"?: number,"source_urls"?: (string)[],"tank_count"?: number,"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone"?: Database["public"]['Enums']["zone_code"]
+                    "created_at"?: string,"currency"?: string,"description"?: Json | null,"id"?: string,"is_published"?: boolean,"kind"?: Database["public"]['Enums']["package_kind"],"min_cert_rank"?: number,"name"?: NonNullable<Json>,"pickup_time"?: string | null,"price_cents"?: number,"slug"?: string,"sort_order"?: number,"source_urls"?: (string)[],"tank_count"?: number,"updated_at"?: string,"validation_notes"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"verified_by"?: string | null,"zone"?: string
                   }
                   Relationships: [
                     {
@@ -265,6 +309,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "cert_levels"
       referencedColumns: ["rank"]
+    },{
+      foreignKeyName: "packages_zone_fkey"
+      columns: ["zone"]
+isOneToOne: false
+      referencedRelation: "zones"
+      referencedColumns: ["code"]
     }
                   ]
                 },"profiles": {
@@ -309,19 +359,33 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"zones": {
+                  Row: {
+                    "code": string,"created_at": string,"default_pickup_time": string | null,"is_published": boolean,"name": NonNullable<Json>,"pickup_notes": Json | null,"sort_order": number,"timezone": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"default_pickup_time"?: string | null,"is_published"?: boolean,"name": NonNullable<Json>,"pickup_notes"?: Json | null,"sort_order"?: number,"timezone"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"default_pickup_time"?: string | null,"is_published"?: boolean,"name"?: NonNullable<Json>,"pickup_notes"?: Json | null,"sort_order"?: number,"timezone"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 }
           }
           Views: {
             "guide_public_profiles": {
                   Row: {
-                    "bio": Json | null,"display_name": string,"id": string,"is_cave_certified": boolean,"languages": (Database["public"]['Enums']["briefing_language"])[],"max_cert_rank": number,"photo_path": string | null,"slug": string,"title": string,"zones": (Database["public"]['Enums']["zone_code"])[]
+                    "bio": Json | null,"display_name": string,"id": string,"is_cave_certified": boolean,"languages": (Database["public"]['Enums']["briefing_language"])[],"max_cert_rank": number,"photo_path": string | null,"slug": string,"title": string,"zones": (string)[] | null
                   }
                   ComputedFields: never
                   Insert: {
-                           "bio"?: Json | null,"display_name"?: string | null,"id"?: string | null,"is_cave_certified"?: boolean | null,"languages"?: (Database["public"]['Enums']["briefing_language"])[] | null,"max_cert_rank"?: number | null,"photo_path"?: string | null,"slug"?: string | null,"title"?: string | null,"zones"?: (Database["public"]['Enums']["zone_code"])[] | null
+                           "bio"?: Json | null,"display_name"?: string | null,"id"?: string | null,"is_cave_certified"?: boolean | null,"languages"?: (Database["public"]['Enums']["briefing_language"])[] | null,"max_cert_rank"?: number | null,"photo_path"?: string | null,"slug"?: string | null,"title"?: string | null,"zones"?: never
                          }
                         Update: {
-                           "bio"?: Json | null,"display_name"?: string | null,"id"?: string | null,"is_cave_certified"?: boolean | null,"languages"?: (Database["public"]['Enums']["briefing_language"])[] | null,"max_cert_rank"?: number | null,"photo_path"?: string | null,"slug"?: string | null,"title"?: string | null,"zones"?: (Database["public"]['Enums']["zone_code"])[] | null
+                           "bio"?: Json | null,"display_name"?: string | null,"id"?: string | null,"is_cave_certified"?: boolean | null,"languages"?: (Database["public"]['Enums']["briefing_language"])[] | null,"max_cert_rank"?: number | null,"photo_path"?: string | null,"slug"?: string | null,"title"?: string | null,"zones"?: never
                          }
                         Relationships: [
                     {
@@ -353,13 +417,18 @@ isOneToOne: false
 { Args: { "p_cert_ranks": (number)[],"p_package_id": string }; Returns: boolean
                            },
 "catalog_packages":
-{ Args: { "p_cert"?: number,"p_package_slug"?: string,"p_site_slug"?: string }; Returns: {
-              "currency": string,"description": Json,"id": string,"is_delicate": boolean,"kind": Database["public"]['Enums']["package_kind"],"locked": boolean,"min_cert_rank": number,"name": Json,"no_filming": boolean,"price_cents": number,"requires_cave_guide": boolean,"site_slugs": (string)[],"slug": string,"sort_order": number,"tank_count": number,"zone": Database["public"]['Enums']["zone_code"]
+{ Args: { "p_cert"?: number,"p_package_slug"?: string,"p_site_slug"?: string,"p_zone"?: string }; Returns: {
+              "currency": string,"description": Json,"id": string,"is_delicate": boolean,"kind": Database["public"]['Enums']["package_kind"],"locked": boolean,"min_cert_rank": number,"name": Json,"no_filming": boolean,"pickup_notes": Json,"pickup_time": string,"price_cents": number,"requires_cave_guide": boolean,"site_slugs": (string)[],"slug": string,"sort_order": number,"tank_count": number,"zone": string
             }[]
                            },
 "catalog_sites":
-{ Args: { "p_cert"?: number,"p_site_slug"?: string }; Returns: {
-              "buoyancy_notice": Json,"description": Json,"highlights": (string)[],"id": string,"is_delicate": boolean,"locked": boolean,"max_depth_m": number,"min_cert_rank": number,"name": string,"no_filming": boolean,"requires_cave_guide": boolean,"site_type": Database["public"]['Enums']["dive_site_type"],"slug": string,"sort_order": number,"summary": Json,"zone": Database["public"]['Enums']["zone_code"]
+{ Args: { "p_cert"?: number,"p_site_slug"?: string,"p_zone"?: string }; Returns: {
+              "buoyancy_notice": Json,"description": Json,"highlights": (string)[],"id": string,"is_delicate": boolean,"locked": boolean,"max_depth_m": number,"min_cert_rank": number,"name": string,"no_filming": boolean,"requires_cave_guide": boolean,"site_type": Database["public"]['Enums']["dive_site_type"],"slug": string,"sort_order": number,"summary": Json,"zone": string
+            }[]
+                           },
+"catalog_zones":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "code": string,"default_pickup_time": string,"name": Json,"package_count": number,"pickup_notes": Json,"site_count": number,"sort_order": number
             }[]
                            },
 "eligible_guides":
@@ -380,8 +449,7 @@ isOneToOne: false
 "profile_id": string | null,
 "slug": string,
 "title": string,
-"updated_at": string,
-"zones": (Database["public"]['Enums']["zone_code"])[]
+"updated_at": string
             }[]
                           SetofOptions: {
         from: "*"
@@ -409,7 +477,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "app_role": "customer"|"guide"|"admin","assignment_method": "auto"|"manual","assignment_mode": "auto_round_robin"|"manual_queue","booking_status": "pending_payment"|"paid_unassigned"|"auto_assigned_pending_confirmation"|"guide_assigned"|"completed"|"cancelled","briefing_language": "en"|"es","dive_site_type": "cenote_open"|"cenote_cavern"|"cenote_cave"|"cenote_deep"|"ocean_reef"|"ocean_wall"|"ocean_drift"|"ocean_wreck","package_kind": "first_dive"|"certified_dive","verification_status": "brochure"|"researched"|"client_verified","zone_code": "tulum"|"riviera_maya"|"cozumel"
+            "app_role": "customer"|"guide"|"admin","assignment_method": "auto"|"manual","assignment_mode": "auto_round_robin"|"manual_queue","booking_status": "pending_payment"|"paid_unassigned"|"auto_assigned_pending_confirmation"|"guide_assigned"|"completed"|"cancelled","briefing_language": "en"|"es","dive_site_type": "cenote_open"|"cenote_cavern"|"cenote_cave"|"cenote_deep"|"ocean_reef"|"ocean_wall"|"ocean_drift"|"ocean_wreck","package_kind": "first_dive"|"certified_dive","verification_status": "brochure"|"researched"|"client_verified"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -529,7 +597,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_role": ["customer", "guide", "admin"],"assignment_method": ["auto", "manual"],"assignment_mode": ["auto_round_robin", "manual_queue"],"booking_status": ["pending_payment", "paid_unassigned", "auto_assigned_pending_confirmation", "guide_assigned", "completed", "cancelled"],"briefing_language": ["en", "es"],"dive_site_type": ["cenote_open", "cenote_cavern", "cenote_cave", "cenote_deep", "ocean_reef", "ocean_wall", "ocean_drift", "ocean_wreck"],"package_kind": ["first_dive", "certified_dive"],"verification_status": ["brochure", "researched", "client_verified"],"zone_code": ["tulum", "riviera_maya", "cozumel"]
+            "app_role": ["customer", "guide", "admin"],"assignment_method": ["auto", "manual"],"assignment_mode": ["auto_round_robin", "manual_queue"],"booking_status": ["pending_payment", "paid_unassigned", "auto_assigned_pending_confirmation", "guide_assigned", "completed", "cancelled"],"briefing_language": ["en", "es"],"dive_site_type": ["cenote_open", "cenote_cavern", "cenote_cave", "cenote_deep", "ocean_reef", "ocean_wall", "ocean_drift", "ocean_wreck"],"package_kind": ["first_dive", "certified_dive"],"verification_status": ["brochure", "researched", "client_verified"]
           }
         }
 } as const

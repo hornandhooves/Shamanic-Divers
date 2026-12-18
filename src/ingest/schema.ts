@@ -1,7 +1,10 @@
 import { z } from "zod";
 
-/** Zones, site types and statuses mirror the Postgres enums in supabase/migrations. */
-export const ZONES = ["tulum", "riviera_maya", "cozumel"] as const;
+/**
+ * Zones are data (the `zones` table, ADR 0006), so files only need a well-formed code. The loader checks that
+ * every referenced zone exists. Site types and statuses mirror the Postgres enums in supabase/migrations.
+ */
+export const ZoneCode = z.string().regex(/^[a-z][a-z0-9_]*$/, "zone must be a lowercase code");
 export const SITE_TYPES = [
   "cenote_open",
   "cenote_cavern",
@@ -49,7 +52,7 @@ export const SiteFile = z
   .object({
     slug: Slug,
     name: z.string().min(1),
-    zone: z.enum(ZONES),
+    zone: ZoneCode,
     site_type: z.enum(SITE_TYPES),
     min_cert_rank: CertRank,
     max_depth_m: z.number().positive().max(999.9).optional(),
@@ -70,7 +73,7 @@ export const PackageFile = z
     name: LocalizedText,
     description: LocalizedText.optional(),
     kind: z.enum(PACKAGE_KINDS),
-    zone: z.enum(ZONES),
+    zone: ZoneCode,
     tank_count: z.number().int().min(1).max(3),
     /** Declared floor; the normalizer raises it to the hardest site and the kind minimum. */
     min_cert_rank: CertRank.default(0),
@@ -100,7 +103,7 @@ export const FeeFile = z
     code: Code,
     name: LocalizedText,
     description: LocalizedText.optional(),
-    zone: z.enum(ZONES).optional(),
+    zone: ZoneCode.optional(),
     amount_mxn: z.number().nonnegative(),
     basis: z.enum(FEE_BASES),
     /** Omit while the client has not decided. */
@@ -121,7 +124,7 @@ export const GuideFile = z
     title: z.string().min(1).default("PADI Divemaster"),
     bio: LocalizedText.optional(),
     languages: z.array(z.enum(BRIEFING_LANGUAGES)).min(1).max(2),
-    zones: z.array(z.enum(ZONES)).min(1),
+    zones: z.array(ZoneCode).min(1),
     max_cert_rank: CertRank,
     is_cave_certified: z.boolean().default(false),
     assignment_weight: z.number().int().min(1).default(1),

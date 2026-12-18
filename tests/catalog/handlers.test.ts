@@ -6,6 +6,7 @@ vi.mock("@/lib/supabase/public", () => ({ createPublicSupabase: () => ({ rpc }) 
 import {
   listPackagesHandler,
   listSitesHandler,
+  listZonesHandler,
   packageDetailHandler,
   siteDetailHandler,
   sitePackagesHandler,
@@ -18,6 +19,8 @@ const pkg = (slug: string, min: number, locked: boolean) => ({
   description: null,
   kind: "certified_dive",
   zone: "tulum",
+  pickup_time: "08:30:00",
+  pickup_notes: null,
   tank_count: 2,
   price_cents: 300000,
   currency: "MXN",
@@ -197,5 +200,111 @@ describe("GET /sites/[slug]/packages", () => {
   it("returns 404 when the site is not public", async () => {
     rpc.mockResolvedValue({ data: [], error: null });
     expect((await sitePackagesHandler(get("/sites/draft/packages"), "draft")).status).toBe(404);
+  });
+});
+
+describe("zones", () => {
+  it("passes the zone filter to the database and echoes it", async () => {
+    rpc.mockResolvedValue({ data: [pkg("a", 0, false)], error: null });
+    const res = await listPackagesHandler(get("/packages?zone=tulum"));
+    expect(rpc).toHaveBeenCalledWith("catalog_packages", { p_zone: "tulum" });
+    expect((await res.json()).zone).toBe("tulum");
+    await listSitesHandler(get("/sites?zone=tulum&cert=1"));
+    expect(rpc).toHaveBeenCalledWith("catalog_sites", { p_cert: 1, p_zone: "tulum" });
+  });
+
+  it("returns pickup as HH:MM", async () => {
+    rpc.mockResolvedValue({ data: [pkg("a", 0, false)], error: null });
+    const [item] = (await (await listPackagesHandler(get("/packages"))).json()).items;
+    expect(item).toMatchObject({ zone: "tulum", pickup_time: "08:30", pickup_notes: null });
+  });
+
+  it.each(["zone=Bad", "zone=", "zone=1abc", "zone=a-b", "zone=a%20b"])(
+    "rejects a malformed zone (%s) with INVALID_ZONE and no database call",
+    async (qs) => {
+      const res = await listPackagesHandler(get(`/packages?${qs}`));
+      expect(res.status).toBe(400);
+      expect((await res.json()).error).toEqual({ code: "INVALID_ZONE", message: "Unknown zone." });
+      expect(rpc).not.toHaveBeenCalled();
+    },
+  );
+
+  it("answers an unknown or unpublished zone exactly like a malformed one", async () => {
+    rpc.mockResolvedValue({
+      data: null,
+      error: { code: "22023", hint: "INVALID_ZONE", message: "unknown zone" },
+    });
+    const dbRes = await listSitesHandler(get("/sites?zone=cozumel"));
+    const formatRes = await listSitesHandler(get("/sites?zone=Bad"));
+    expect(dbRes.status).toBe(400);
+    expect(await dbRes.json()).toEqual(await formatRes.json());
+  });
+
+  it("keeps other invalid-parameter errors as BAD_REQUEST", async () => {
+    rpc.mockResolvedValue({ data: null, error: { code: "22023", message: "cert must be 0 to 3" } });
+    const res = await listPackagesHandler(get("/packages?cert=1"));
+    expect((await res.json()).error.code).toBe("BAD_REQUEST");
+  });
+
+  it("rejects a repeated zone parameter", async () => {
+    const res = await listPackagesHandler(get("/packages?zone=tulum&zone=cozumel"));
+    expect(res.status).toBe(400);
+    expect((await res.json()).error.code).toBe("BAD_REQUEST");
+  });
+
+  it("lists published zones localized, with pickup as HH:MM and numeric counts", async () => {
+    rpc.mockResolvedValue({
+      data: [
+        {
+          code: "tulum",
+          name: { en: "Tulum", es: "Tulum ES" },
+          default_pickup_time: "08:30:00",
+          pickup_notes: { en: "Meet at the shop" },
+          sort_order: 10,
+          site_count: 9,
+          package_count: "19",
+        },
+        {
+          code: "playa",
+          name: { en: "Playa" },
+          default_pickup_time: null,
+          pickup_notes: null,
+          sort_order: 20,
+          site_count: 0,
+          package_count: 0,
+        },
+      ],
+      error: null,
+    });
+    const res = await listZonesHandler(get("/zones?locale=es"));
+    expect(rpc).toHaveBeenCalledWith("catalog_zones");
+    expect(res.headers.get("cache-control")).toContain("s-maxage");
+    expect((await res.json()).items).toEqual([
+      {
+        code: "tulum",
+        name: "Tulum ES",
+        default_pickup_time: "08:30",
+        pickup_notes: "Meet at the shop",
+        site_count: 9,
+        package_count: 19,
+      },
+      {
+        code: "playa",
+        name: "Playa",
+        default_pickup_time: null,
+        pickup_notes: null,
+        site_count: 0,
+        package_count: 0,
+      },
+    ]);
+  });
+
+  it("returns a generic 500 when listing zones fails", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    rpc.mockResolvedValue({ data: null, error: { code: "XX000", message: "secret" } });
+    const res = await listZonesHandler(get("/zones"));
+    expect(res.status).toBe(500);
+    expect(JSON.stringify(await res.json())).not.toContain("secret");
+    spy.mockRestore();
   });
 });
