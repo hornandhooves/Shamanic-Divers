@@ -349,6 +349,19 @@ isOneToOne: false
 "can_book":
 { Args: { "p_cert_rank": number,"p_package_id": string }; Returns: boolean
                            },
+"can_book_group":
+{ Args: { "p_cert_ranks": (number)[],"p_package_id": string }; Returns: boolean
+                           },
+"catalog_packages":
+{ Args: { "p_cert"?: number,"p_package_slug"?: string,"p_site_slug"?: string }; Returns: {
+              "currency": string,"description": Json,"id": string,"is_delicate": boolean,"kind": Database["public"]['Enums']["package_kind"],"locked": boolean,"min_cert_rank": number,"name": Json,"no_filming": boolean,"price_cents": number,"requires_cave_guide": boolean,"site_slugs": (string)[],"slug": string,"sort_order": number,"tank_count": number,"zone": Database["public"]['Enums']["zone_code"]
+            }[]
+                           },
+"catalog_sites":
+{ Args: { "p_cert"?: number,"p_site_slug"?: string }; Returns: {
+              "buoyancy_notice": Json,"description": Json,"highlights": (string)[],"id": string,"is_delicate": boolean,"locked": boolean,"max_depth_m": number,"min_cert_rank": number,"name": string,"no_filming": boolean,"requires_cave_guide": boolean,"site_type": Database["public"]['Enums']["dive_site_type"],"slug": string,"sort_order": number,"summary": Json,"zone": Database["public"]['Enums']["zone_code"]
+            }[]
+                           },
 "eligible_guides":
 { Args: { "p_booking_id": string }; Returns: {
               "assigned_count": number,
