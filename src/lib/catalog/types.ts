@@ -10,7 +10,10 @@ export type PackageItem = {
   name: string;
   description: string | null;
   kind: PackageRow["kind"];
-  zone: PackageRow["zone"];
+  zone: string;
+  /** Standard pickup as HH:MM (package override, else the zone default). Null until the zone defines one. */
+  pickup_time: string | null;
+  pickup_notes: string | null;
   tank_count: number;
   price_cents: number;
   currency: string;
@@ -25,11 +28,23 @@ export type PackageItem = {
   site_slugs: string[];
 };
 
+export type ZoneRow = Database["public"]["Functions"]["catalog_zones"]["Returns"][number];
+
+/** A public diving area. Names and pickup notes are resolved to one locale. */
+export type ZoneItem = {
+  code: string;
+  name: string;
+  default_pickup_time: string | null;
+  pickup_notes: string | null;
+  site_count: number;
+  package_count: number;
+};
+
 export type SiteItem = {
   id: string;
   slug: string;
   name: string;
-  zone: SiteRow["zone"];
+  zone: string;
   site_type: SiteRow["site_type"];
   min_cert_rank: number;
   locked: boolean;

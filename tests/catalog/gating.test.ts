@@ -40,10 +40,10 @@ describe("parseCatalogQuery", () => {
     expect(parse("")).toEqual({ ok: true, query: { cert: null, locale: "en", site: undefined } });
   });
 
-  it("parses cert, locale and site", () => {
-    expect(parse("cert=1&locale=ru&site=carwash")).toEqual({
+  it("parses cert, locale, site and zone", () => {
+    expect(parse("cert=1&locale=ru&site=carwash&zone=riviera_maya")).toEqual({
       ok: true,
-      query: { cert: 1, locale: "ru", site: "carwash" },
+      query: { cert: 1, locale: "ru", site: "carwash", zone: "riviera_maya" },
     });
   });
 

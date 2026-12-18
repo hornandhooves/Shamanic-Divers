@@ -302,7 +302,7 @@ function coverageWarnings(bundle: SourceBundle, packages: PackageRow[]): string[
     for (const lang of ["en", "es"] as const) {
       const ok = active.some(
         (g) =>
-          g.zones.includes(p.zone as GuideFile["zones"][number]) &&
+          g.zones.includes(p.zone) &&
           g.max_cert_rank >= p.min_cert_rank &&
           (!needsCave || g.is_cave_certified) &&
           g.languages.includes(lang),

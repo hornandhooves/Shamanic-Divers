@@ -84,3 +84,25 @@ migration slower and riskier.
 
 Implementation is SDW-29 (size M), sequenced after SDW-27 merges because both change the catalog functions.
 Success measures: time to launch a new zone with no code deploy, and migrations needed per new site (target zero).
+
+## Addendum (2026-12-18): implementation of SDW-29
+
+Details settled while implementing. They refine the decision above.
+
+- **Content files.** The YAML files keep a `zone` code per site, package and fee, and a `zones` list per guide. The
+  loader checks that every referenced zone exists and fails with a readable message before writing anything. It
+  also keeps `guide_zones` in step with each guide file (adds missing links, removes dropped ones).
+- **Adding an area** is: insert a row in `zones` (unpublished), load content for it, check the publish checklist,
+  then set `is_published`. The loader never publishes a zone.
+- **Guide rule.** An active guide must have at least one zone. The check is deferred to commit so a guide and its
+  zones can be written in any order in one transaction.
+- **Public guide view.** `guide_public_profiles.zones` lists only published zones, so an unpublished area is not
+  revealed through a guide.
+- **Booking guard.** A booking needs a published package in a published zone, for new bookings and for a package
+  change. Existing bookings are not affected if a zone is later unpublished.
+- **Invalid zone.** The database raises `22023` with hint `INVALID_ZONE` for an unknown zone and for a zone the
+  caller cannot see. Admins can see unpublished zones, so the same call works as a preview for them.
+- **Privileges.** The new tables explicitly revoke the broad default privileges Supabase grants, then grant only
+  what is needed, with row-level security as the second layer.
+- **Zone pickup.** A zone without a `default_pickup_time` returns `pickup_time: null`. Cozumel and Riviera Maya stay
+  that way until the client confirms their logistics.

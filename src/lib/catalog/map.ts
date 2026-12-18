@@ -1,8 +1,14 @@
 import type { Locale } from "@/i18n/routing";
 import { pickLocalized } from "@/lib/i18n/localized";
-import type { PackageItem, PackageRow, SiteItem, SiteRow } from "./types";
+import type { PackageItem, PackageRow, SiteItem, SiteRow, ZoneItem, ZoneRow } from "./types";
 
 const orNull = (text: string): string | null => (text === "" ? null : text);
+
+/** Postgres returns time as HH:MM:SS; the API exposes HH:MM. The generated type does not carry nullability. */
+const toHourMinute = (time: string | null): string | null => (time ? time.slice(0, 5) : null);
+
+const pickupNotesOf = (row: { pickup_notes: unknown }, locale: Locale): string =>
+  pickLocalized(row.pickup_notes as Parameters<typeof pickLocalized>[0], locale);
 
 export function mapPackage(row: PackageRow, locale: Locale): PackageItem {
   return {
@@ -12,6 +18,8 @@ export function mapPackage(row: PackageRow, locale: Locale): PackageItem {
     description: orNull(pickLocalized(row.description, locale)),
     kind: row.kind,
     zone: row.zone,
+    pickup_time: toHourMinute(row.pickup_time as string | null),
+    pickup_notes: orNull(pickupNotesOf(row, locale)),
     tank_count: row.tank_count,
     price_cents: row.price_cents,
     currency: row.currency,
@@ -21,6 +29,17 @@ export function mapPackage(row: PackageRow, locale: Locale): PackageItem {
     no_filming: row.no_filming,
     requires_cave_guide: row.requires_cave_guide,
     site_slugs: row.site_slugs,
+  };
+}
+
+export function mapZone(row: ZoneRow, locale: Locale): ZoneItem {
+  return {
+    code: row.code,
+    name: pickLocalized(row.name, locale),
+    default_pickup_time: toHourMinute(row.default_pickup_time as string | null),
+    pickup_notes: orNull(pickupNotesOf(row, locale)),
+    site_count: Number(row.site_count),
+    package_count: Number(row.package_count),
   };
 }
 

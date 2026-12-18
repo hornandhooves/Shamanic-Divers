@@ -97,7 +97,8 @@ describe.skipIf(!url)("loader (integration)", () => {
       from public.packages p cross join (values ('en'), ('es')) as l(lang)
       where p.is_published and not exists (
         select 1 from public.guides g
-        where g.is_active and p.zone = any (g.zones)
+        where g.is_active
+          and exists (select 1 from public.guide_zones gz where gz.guide_id = g.id and gz.zone_code = p.zone)
           and g.max_cert_rank >= public.package_min_cert_rank(p.id)
           and (not public.package_requires_cave_guide(p.id) or g.is_cave_certified)
           and l.lang::public.briefing_language = any (g.languages))`);
@@ -177,5 +178,56 @@ describe.skipIf(!url)("loader (integration)", () => {
     pkg.sites = ["no-such-site"]; // passes shape checks, fails the foreign-key insert
     await expect(loadData(client, bad)).rejects.toThrow("unknown site");
     expect(await count("select count(*) n from public.dive_sites")).toBe(0);
+  });
+  it("links every guide to the zones listed in its file", async () => {
+    const expected = data.guides.reduce((n, g) => n + g.zones.length, 0);
+    expect(await count("select count(*) n from public.guide_zones")).toBe(expected);
+    expect(
+      await count(
+        "select count(*) n from public.guides g where not exists (select 1 from public.guide_zones z where z.guide_id = g.id)",
+      ),
+    ).toBe(0);
+  });
+
+  it("keeps guide zones in step with the file: adds new links and removes dropped ones", async () => {
+    const changed = structuredClone(data);
+    const g = changed.guides[0];
+    if (!g) throw new Error("fixture missing");
+    g.zones = ["riviera_maya"];
+    const report = await loadData(client, changed);
+    expect(report.guide_zones_changed).toBeGreaterThan(0);
+    const rows = await client.query<{ zone_code: string }>(
+      "select z.zone_code from public.guide_zones z join public.guides g on g.id = z.guide_id where g.slug = $1",
+      [g.slug],
+    );
+    expect(rows.rows.map((r) => r.zone_code)).toEqual(["riviera_maya"]);
+    const restored = await loadData(client, data);
+    expect(restored.guide_zones_changed).toBeGreaterThan(0);
+    expect((await loadData(client, data)).guide_zones_changed).toBe(0);
+  });
+
+  it("rejects content for an unknown zone with a readable message and writes nothing", async () => {
+    const changed = structuredClone(data);
+    const site = changed.sites[0];
+    if (!site) throw new Error("fixture missing");
+    site.zone = "atlantis";
+    await expect(loadData(client, changed)).rejects.toThrow(/unknown zone\(s\): atlantis/);
+    expect(await count("select count(*) n from public.dive_sites where zone = 'atlantis'")).toBe(0);
+  });
+
+  it("loads content for a zone added as data, with no code change", async () => {
+    await client.query(
+      "insert into public.zones (code, name) values ('playa_del_carmen', '{\"en\":\"Playa del Carmen\"}') on conflict do nothing",
+    );
+    const changed = structuredClone(data);
+    const site = changed.sites.find((x) => x.slug === "chac-mool");
+    if (!site) throw new Error("fixture missing");
+    site.zone = "playa_del_carmen";
+    await loadData(client, changed);
+    expect(
+      await count("select count(*) n from public.dive_sites where zone = 'playa_del_carmen'"),
+    ).toBe(1);
+    await loadData(client, data);
+    await client.query("delete from public.zones where code = 'playa_del_carmen'");
   });
 });

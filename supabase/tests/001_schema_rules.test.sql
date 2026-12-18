@@ -93,13 +93,24 @@ insert into public.package_sites (package_id, site_id) values
   ('20000000-0000-0000-0000-000000000005', '10000000-0000-0000-0000-000000000006'),
   ('20000000-0000-0000-0000-000000000006', '10000000-0000-0000-0000-000000000003');
 
-insert into public.guides (id, profile_id, slug, display_name, languages, zones, max_cert_rank, is_cave_certified, is_active, assignment_weight) values
-  ('30000000-0000-0000-0000-000000000001', null, 'g-cave',     'Cave Guide',   '{en,es}', '{tulum}',   3, true,  true,  1),
-  ('30000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-0000000000b1', 'g-plain', 'Plain Guide', '{en}', '{tulum}', 2, false, true, 1),
-  ('30000000-0000-0000-0000-000000000003', null, 'g-es',       'Spanish Guide','{es}',    '{tulum}',   3, true,  true,  1),
-  ('30000000-0000-0000-0000-000000000004', null, 'g-cozumel',  'Cozumel Guide','{en,es}', '{cozumel}', 3, false, true,  1),
-  ('30000000-0000-0000-0000-000000000005', null, 'g-inactive', 'Inactive',     '{en,es}', '{tulum}',   3, true,  false, 1),
-  ('30000000-0000-0000-0000-000000000006', null, 'g-ow-only',  'Rank1 Guide',  '{en,es}', '{tulum}',   1, false, true,  1);
+-- These tests exercise cross-zone rules, so every zone is public here. Zone gating has its own file (003).
+update public.zones set is_published = true;
+
+insert into public.guides (id, profile_id, slug, display_name, languages, max_cert_rank, is_cave_certified, is_active, assignment_weight) values
+  ('30000000-0000-0000-0000-000000000001', null, 'g-cave',     'Cave Guide',   '{en,es}', 3, true,  true,  1),
+  ('30000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-0000000000b1', 'g-plain', 'Plain Guide', '{en}', 2, false, true, 1),
+  ('30000000-0000-0000-0000-000000000003', null, 'g-es',       'Spanish Guide','{es}',    3, true,  true,  1),
+  ('30000000-0000-0000-0000-000000000004', null, 'g-cozumel',  'Cozumel Guide','{en,es}', 3, false, true,  1),
+  ('30000000-0000-0000-0000-000000000005', null, 'g-inactive', 'Inactive',     '{en,es}', 3, true,  false, 1),
+  ('30000000-0000-0000-0000-000000000006', null, 'g-ow-only',  'Rank1 Guide',  '{en,es}', 1, false, true,  1);
+
+insert into public.guide_zones (guide_id, zone_code) values
+  ('30000000-0000-0000-0000-000000000001', 'tulum'),
+  ('30000000-0000-0000-0000-000000000002', 'tulum'),
+  ('30000000-0000-0000-0000-000000000003', 'tulum'),
+  ('30000000-0000-0000-0000-000000000004', 'cozumel'),
+  ('30000000-0000-0000-0000-000000000005', 'tulum'),
+  ('30000000-0000-0000-0000-000000000006', 'tulum');
 
 -- Booking factory: pending_payment booking with N divers of one rank.
 create function pg_temp.mk_booking(p_package uuid, p_lang public.briefing_language, p_date date, p_pax int, p_rank smallint)
@@ -147,8 +158,8 @@ select pg_temp.expect(
     values ('bad-pk','{"en":"x"}','certified_dive','tulum',2,0,100) $q$) = '23514',
   'certified_dive packages cannot have min_cert_rank 0');
 select pg_temp.expect(
-  pg_temp.sqlstate_of($q$ insert into public.guides (slug,display_name,languages,zones,max_cert_rank)
-    values ('bad-g','X','{en}','{tulum}',1), ('bad-g2','X','{}','{tulum}',1) $q$) is not null,
+  pg_temp.sqlstate_of($q$ insert into public.guides (slug,display_name,languages,max_cert_rank)
+    values ('bad-g2','X','{}',1) $q$) = '23514',
   'guides need at least one briefing language');
 
 -- -----------------------------------------------------------------------------
@@ -467,9 +478,11 @@ $$;
 do $$
 declare b uuid;
 begin
-  insert into public.guides (slug, display_name, languages, zones, max_cert_rank, is_placeholder)
-    values ('t-ph', 'Placeholder', '{en}', '{tulum}', 1, true),
-           ('t-real', 'Real', '{en}', '{tulum}', 1, false);
+  insert into public.guides (slug, display_name, languages, max_cert_rank, is_placeholder)
+    values ('t-ph', 'Placeholder', '{en}', 1, true),
+           ('t-real', 'Real', '{en}', 1, false);
+  insert into public.guide_zones (guide_id, zone_code)
+    select id, 'tulum' from public.guides where slug in ('t-ph', 't-real');
   perform pg_temp.expect((select not is_placeholder from public.guides where slug = 't-real'), 'guides are real by default');
   perform pg_temp.expect(pg_temp.count_as($q$ select count(*) from public.guide_public_profiles where slug in ('t-ph', 't-real') $q$, 'anon') = 1,
     'the public guide directory shows only non-placeholder guides');
