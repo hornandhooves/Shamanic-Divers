@@ -82,14 +82,16 @@ insert into public.packages (id, slug, name, kind, zone, tank_count, min_cert_ra
   ('20000000-0000-0000-0000-000000000001', 'p-first',  '{"en":"First"}',  'first_dive',     'tulum',   1, 0, 260000, true, 'brochure'),
   ('20000000-0000-0000-0000-000000000002', 'p-reef',   '{"en":"Reef"}',   'certified_dive', 'tulum',   2, 1, 280000, true, 'brochure'),
   ('20000000-0000-0000-0000-000000000003', 'p-cavern', '{"en":"Cavern"}', 'certified_dive', 'tulum',   2, 1, 300000, true, 'brochure'),
-  ('20000000-0000-0000-0000-000000000004', 'p-deep',   '{"en":"Deep"}',   'certified_dive', 'tulum',   2, 1, 350000, false, 'researched'), -- floor 1, hardest site 2
-  ('20000000-0000-0000-0000-000000000005', 'p-wall',   '{"en":"Wall"}',   'certified_dive', 'cozumel', 2, 2, 400000, true, 'brochure');
+  ('20000000-0000-0000-0000-000000000004', 'p-deep',   '{"en":"Deep"}',   'certified_dive', 'tulum',   2, 1, 350000, true, 'brochure'), -- floor 1, hardest site 2
+  ('20000000-0000-0000-0000-000000000005', 'p-wall',   '{"en":"Wall"}',   'certified_dive', 'cozumel', 2, 2, 400000, true, 'brochure'),
+  ('20000000-0000-0000-0000-000000000006', 'p-draft',  '{"en":"Draft"}',  'certified_dive', 'tulum',   2, 1, 300000, false, 'researched');
 insert into public.package_sites (package_id, site_id) values
   ('20000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001'),
   ('20000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000002'),
   ('20000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000003'),
   ('20000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000004'),
-  ('20000000-0000-0000-0000-000000000005', '10000000-0000-0000-0000-000000000006');
+  ('20000000-0000-0000-0000-000000000005', '10000000-0000-0000-0000-000000000006'),
+  ('20000000-0000-0000-0000-000000000006', '10000000-0000-0000-0000-000000000003');
 
 insert into public.guides (id, profile_id, slug, display_name, languages, zones, max_cert_rank, is_cave_certified, is_active, assignment_weight) values
   ('30000000-0000-0000-0000-000000000001', null, 'g-cave',     'Cave Guide',   '{en,es}', '{tulum}',   3, true,  true,  1),
@@ -319,9 +321,9 @@ begin
   update public.bookings set guide_id = '30000000-0000-0000-0000-000000000002', status = 'guide_assigned' where id = b_c1;
 
   -- catalog visibility
-  perform pg_temp.expect(pg_temp.count_as('select count(*) from public.packages', 'anon') = 4, 'anon sees only published packages');
-  perform pg_temp.expect(pg_temp.count_as('select count(*) from public.packages', 'authenticated', admin_id) = 5, 'admin sees unpublished packages too');
-  perform pg_temp.expect(pg_temp.count_as('select count(*) from public.package_sites', 'anon') = 4, 'anon cannot see package_sites of unpublished packages');
+  perform pg_temp.expect(pg_temp.count_as('select count(*) from public.packages', 'anon') = 5, 'anon sees only published packages');
+  perform pg_temp.expect(pg_temp.count_as('select count(*) from public.packages', 'authenticated', admin_id) = 6, 'admin sees unpublished packages too');
+  perform pg_temp.expect(pg_temp.count_as('select count(*) from public.package_sites', 'anon') = 5, 'anon cannot see package_sites of unpublished packages');
 
   -- anon has no access to private tables
   perform pg_temp.expect(pg_temp.sqlstate_of('select * from public.bookings', 'anon') = '42501', 'anon cannot read bookings');

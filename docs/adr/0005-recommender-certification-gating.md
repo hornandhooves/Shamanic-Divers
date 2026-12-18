@@ -56,3 +56,31 @@ produce an unsafe recommendation without any test failing.
 - Negative: each catalog or wizard request makes a database call for gating. Mitigation: one set-based SQL function
   instead of a call per package, and indexes on `min_cert_rank` already exist.
 - Negative: the Postgres integration tests need a database in CI, which the pipeline already provides.
+
+## Addendum (2026-12-18): implementation of SDW-27
+
+Decisions taken while implementing the catalog API. They refine, and do not replace, the decision above.
+
+- **Locked items are visible, never bookable.** `catalog_packages` and `catalog_sites` return every published item
+  with `locked` and `min_cert_rank`, sorted with locked items last. A locked item carries no Book action, and a
+  direct booking attempt fails.
+- **`CERT_TOO_LOW`.** `assertGroupCanBook` calls `can_book_group` and throws `CertTooLowError` (HTTP 403) unless
+  the database answers exactly `true`. A missing, null or non-boolean answer is a refusal (fail closed). A database
+  error is propagated and never treated as permission.
+- **Group rule.** A mixed group is judged by its lowest certification. Empty, NULL and out-of-range (outside 0 to 3)
+  rank lists are refused.
+- **Package rank.** A package's rank is `package_min_cert_rank`, the greater of the package's own floor and its
+  hardest site. The `catalog_packages` function reuses it, so the catalog cannot disagree with the booking triggers.
+- **Published-package guard.** A trigger on `bookings` rejects any booking, on insert or on package change, whose
+  package is not published (SQLSTATE 23514). Before this, nothing stopped booking an unpublished package.
+- **Flags come from the sites.** `is_delicate`, `no_filming` and `requires_cave_guide` are aggregated per package
+  from its sites, so the buoyancy notice, the no-filming notice and the cave-guide rule follow the data and are
+  not hard-coded in the UI.
+- **Input handling.** `cert` must be exactly `0` to `3`. Anything else, or a repeated `cert`, `locale` or `site`
+  parameter, is a 400 and never reaches the database. Unexpected database errors return a generic 500.
+- **Launch scope.** At launch only the brochure content is published: 9 sites and 19 packages, all in Tulum and
+  marked `brochure`. The researched Cozumel sites stay unpublished (see ADR 0001). Publishing is a data change, so
+  adding them later needs no code change.
+- **Known limits.** Certification is self-declared and verified by the Divemaster at pickup. The public catalog
+  endpoints have no rate limiting yet. A booking row inserted without diver rows is not certification-checked;
+  the gate sits on the diver rows, and a booking cannot leave `pending_payment` unless divers equal pax.
