@@ -591,7 +591,11 @@ export type CompositeTypes<
   : never
 
 export const Constants = {
-  "public": {
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
           Enums: {
             "app_role": ["customer", "guide", "admin"],"assignment_method": ["auto", "manual"],"assignment_mode": ["auto_round_robin", "manual_queue"],"booking_status": ["pending_payment", "paid_unassigned", "auto_assigned_pending_confirmation", "guide_assigned", "completed", "cancelled"],"briefing_language": ["en", "es"],"dive_site_type": ["cenote_open", "cenote_cavern", "cenote_cave", "cenote_deep", "ocean_reef", "ocean_wall", "ocean_drift", "ocean_wreck"],"package_kind": ["first_dive", "certified_dive"],"verification_status": ["brochure", "researched", "client_verified"]
           }
