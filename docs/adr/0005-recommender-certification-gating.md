@@ -1,6 +1,6 @@
 # ADR 0005: Recommender and booking certification gating
 
-- Status: Proposed (2026-12-16)
+- Status: Accepted (2026-12-18, Delivery Manager)
 - Date: 2026-12-16
 - Related: SDW-22, SDW-8, SDW-17
 
