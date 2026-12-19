@@ -6,6 +6,7 @@ import {
   CONTENT_LOCALES,
   contentHash,
   localeGaps,
+  newSignOffs,
   publishedRecords,
   readReviews,
   reviewReport,
@@ -96,5 +97,15 @@ describe("native-speaker review gate", () => {
     const after = reviewReport(data, file);
     expect(after.totals.signedOff).toBe(0);
     expect(after.stale[0]).toMatch(/site:dreamgate \(es\)/);
+  });
+
+  it("creates sign-offs only for text that has none, and they are current", () => {
+    const data = fullSite(real());
+    const empty = { reviews: [] };
+    const first = newSignOffs(data, empty, "es", "Test", "2026-12-19");
+    expect(first).toHaveLength(publishedRecords(data).length);
+    expect(reviewReport(data, { reviews: first }).totals.signedOff).toBe(first.length);
+    expect(newSignOffs(data, { reviews: first }, "es", "Test", "2026-12-19")).toEqual([]);
+    expect(() => newSignOffs(data, empty, "en", "Test", "2026-12-19")).toThrow(/English/);
   });
 });

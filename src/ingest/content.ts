@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { parse } from "yaml";
+import { parse, stringify } from "yaml";
 import { z } from "zod";
 import type { NormalizedData } from "./normalize.js";
 
@@ -124,4 +124,51 @@ export function reviewReport(data: NormalizedData, file: ReviewFile): ReviewRepo
       required: records.length * REVIEWED_LOCALES.length,
     },
   };
+}
+
+/** Sign-off entries for every record whose text in `locale` has no current sign-off yet. */
+export function newSignOffs(
+  data: NormalizedData,
+  file: ReviewFile,
+  locale: ContentLocale,
+  reviewer: string,
+  date: string,
+): ReviewFile["reviews"] {
+  if (locale === "en")
+    throw new Error("English is the source text and needs no native-speaker sign-off");
+  const current = new Set(
+    file.reviews.filter((r) => r.locale === locale).map((r) => `${r.key}|${r.hash}`),
+  );
+  return publishedRecords(data)
+    .map((r) => ({
+      key: r.key,
+      locale: locale as (typeof REVIEWED_LOCALES)[number],
+      reviewer,
+      date,
+      hash: contentHash(r, locale),
+    }))
+    .filter((e) => !current.has(`${e.key}|${e.hash}`));
+}
+
+const REVIEWS_HEADER =
+  "# Native-speaker sign-offs for localized content (SDW-28).\n" +
+  '# Add entries with: pnpm ingest --sign-off=<locale> --reviewer="Name" after the text was reviewed.\n' +
+  "# `hash` fingerprints that locale's text; any later edit makes the sign-off stale.\n";
+
+/** Merge new sign-offs into the file, replacing stale entries for the same record and locale. */
+export function writeReviews(
+  dataDir: string,
+  file: ReviewFile,
+  added: ReviewFile["reviews"],
+): void {
+  const replaced = new Set(added.map((a) => `${a.key}|${a.locale}`));
+  const reviews = [
+    ...file.reviews.filter((r) => !replaced.has(`${r.key}|${r.locale}`)),
+    ...added,
+  ].sort((a, b) => a.key.localeCompare(b.key) || a.locale.localeCompare(b.locale));
+  writeFileSync(
+    join(dataDir, "content-reviews.yaml"),
+    REVIEWS_HEADER + stringify({ reviews }),
+    "utf8",
+  );
 }
