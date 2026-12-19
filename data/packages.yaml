@@ -2,6 +2,10 @@ packages:
   - slug: first-casa-cenote
     name:
       en: "Casa Cenote"
+      es: "Casa Cenote"
+      fr: "Casa Cenote"
+      de: "Casa Cenote"
+      ru: "Casa Cenote"
     kind: first_dive
     zone: tulum
     tank_count: 1
@@ -15,6 +19,10 @@ packages:
   - slug: first-casa-cenote-reef
     name:
       en: "Casa Cenote & Reef"
+      es: "Casa Cenote y Arrecife"
+      fr: "Casa Cenote et Récif"
+      de: "Casa Cenote & Riff"
+      ru: "Casa Cenote и Риф"
     kind: first_dive
     zone: tulum
     tank_count: 2
@@ -29,6 +37,10 @@ packages:
   - slug: ow-reef
     name:
       en: "Reef"
+      es: "Arrecife"
+      fr: "Récif"
+      de: "Riff"
+      ru: "Риф"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -42,6 +54,10 @@ packages:
   - slug: ow-dos-ojos
     name:
       en: "Dos Ojos (Both Lines)"
+      es: "Dos Ojos (ambas líneas)"
+      fr: "Dos Ojos (les deux lignes)"
+      de: "Dos Ojos (beide Linien)"
+      ru: "Dos Ojos (обе линии)"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -55,6 +71,10 @@ packages:
   - slug: ow-casa-cenote-reef
     name:
       en: "Casa Cenote & Reef"
+      es: "Casa Cenote y Arrecife"
+      fr: "Casa Cenote et Récif"
+      de: "Casa Cenote & Riff"
+      ru: "Casa Cenote и Риф"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -69,6 +89,10 @@ packages:
   - slug: ow-casa-cenote-carwash
     name:
       en: "Casa Cenote & Carwash"
+      es: "Casa Cenote y Carwash"
+      fr: "Casa Cenote et Carwash"
+      de: "Casa Cenote & Carwash"
+      ru: "Casa Cenote и Carwash"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -83,6 +107,10 @@ packages:
   - slug: ow-casa-cenote-dos-ojos
     name:
       en: "Casa Cenote & Dos Ojos"
+      es: "Casa Cenote y Dos Ojos"
+      fr: "Casa Cenote et Dos Ojos"
+      de: "Casa Cenote & Dos Ojos"
+      ru: "Casa Cenote и Dos Ojos"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -97,6 +125,10 @@ packages:
   - slug: ow-casa-cenote-dos-ojos-3t
     name:
       en: "Casa Cenote & Dos Ojos (3 Tanks)"
+      es: "Casa Cenote y Dos Ojos (3 tanques)"
+      fr: "Casa Cenote et Dos Ojos (3 bouteilles)"
+      de: "Casa Cenote & Dos Ojos (3 Flaschen)"
+      ru: "Casa Cenote и Dos Ojos (3 баллона)"
     kind: certified_dive
     zone: tulum
     tank_count: 3
@@ -111,6 +143,10 @@ packages:
   - slug: adv-angelita-carwash
     name:
       en: "Angelita & Carwash"
+      es: "Angelita y Carwash"
+      fr: "Angelita et Carwash"
+      de: "Angelita & Carwash"
+      ru: "Angelita и Carwash"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -125,6 +161,10 @@ packages:
   - slug: adv-angelita-dreamgate
     name:
       en: "Angelita & Dreamgate"
+      es: "Angelita y Dreamgate"
+      fr: "Angelita et Dreamgate"
+      de: "Angelita & Dreamgate"
+      ru: "Angelita и Dreamgate"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -139,6 +179,10 @@ packages:
   - slug: adv-angelita-casa-cenote
     name:
       en: "Angelita & Casa Cenote"
+      es: "Angelita y Casa Cenote"
+      fr: "Angelita et Casa Cenote"
+      de: "Angelita & Casa Cenote"
+      ru: "Angelita и Casa Cenote"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -153,6 +197,10 @@ packages:
   - slug: adv-taak-bi-luum-taak-bi-ha
     name:
       en: "Taak Bi Luum & Taak Bi Ha"
+      es: "Taak Bi Luum y Taak Bi Ha"
+      fr: "Taak Bi Luum et Taak Bi Ha"
+      de: "Taak Bi Luum & Taak Bi Ha"
+      ru: "Taak Bi Luum и Taak Bi Ha"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -167,6 +215,10 @@ packages:
   - slug: adv-taak-bi-luum-dreamgate
     name:
       en: "Taak Bi Luum & Dreamgate"
+      es: "Taak Bi Luum y Dreamgate"
+      fr: "Taak Bi Luum et Dreamgate"
+      de: "Taak Bi Luum & Dreamgate"
+      ru: "Taak Bi Luum и Dreamgate"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -181,6 +233,10 @@ packages:
   - slug: adv-taak-bi-ha-dreamgate
     name:
       en: "Taak Bi Ha & Dreamgate"
+      es: "Taak Bi Ha y Dreamgate"
+      fr: "Taak Bi Ha et Dreamgate"
+      de: "Taak Bi Ha & Dreamgate"
+      ru: "Taak Bi Ha и Dreamgate"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -195,6 +251,10 @@ packages:
   - slug: adv-pit-taak-bi-luum
     name:
       en: "El Pit & Taak Bi Luum"
+      es: "El Pit y Taak Bi Luum"
+      fr: "El Pit et Taak Bi Luum"
+      de: "El Pit & Taak Bi Luum"
+      ru: "El Pit и Taak Bi Luum"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -209,6 +269,10 @@ packages:
   - slug: adv-pit-taak-bi-ha
     name:
       en: "El Pit & Taak Bi Ha"
+      es: "El Pit y Taak Bi Ha"
+      fr: "El Pit et Taak Bi Ha"
+      de: "El Pit & Taak Bi Ha"
+      ru: "El Pit и Taak Bi Ha"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -223,6 +287,10 @@ packages:
   - slug: adv-pit-dreamgate
     name:
       en: "El Pit & Dreamgate"
+      es: "El Pit y Dreamgate"
+      fr: "El Pit et Dreamgate"
+      de: "El Pit & Dreamgate"
+      ru: "El Pit и Dreamgate"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -237,6 +305,10 @@ packages:
   - slug: adv-pit-dos-ojos
     name:
       en: "El Pit & Dos Ojos"
+      es: "El Pit y Dos Ojos"
+      fr: "El Pit et Dos Ojos"
+      de: "El Pit & Dos Ojos"
+      ru: "El Pit и Dos Ojos"
     kind: certified_dive
     zone: tulum
     tank_count: 2
@@ -251,6 +323,10 @@ packages:
   - slug: adv-pit-dos-ojos-3t
     name:
       en: "El Pit & Dos Ojos (3 Tanks)"
+      es: "El Pit y Dos Ojos (3 tanques)"
+      fr: "El Pit et Dos Ojos (3 bouteilles)"
+      de: "El Pit & Dos Ojos (3 Flaschen)"
+      ru: "El Pit и Dos Ojos (3 баллона)"
     kind: certified_dive
     zone: tulum
     tank_count: 3

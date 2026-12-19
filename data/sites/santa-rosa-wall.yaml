@@ -8,9 +8,12 @@ sort_order: 240
 summary:
   en: Classic Cozumel wall drift with tunnels through the reef and frequent turtles, rays and nurse sharks.
 highlights:
-  - Drift along a deep wall
-  - Tunnels through the reef
-  - Turtles, rays and nurse sharks
+  - drift_dive
+  - wall
+  - swim_throughs
+  - turtles
+  - sharks_rays
+# Former free-text highlights (kept for the description pass): Drift along a deep wall; Tunnels through the reef; Turtles, rays and nurse sharks
 verification_status: researched
 publish: false
 source_urls:

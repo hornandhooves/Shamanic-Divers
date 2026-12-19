@@ -6,5 +6,43 @@
   "shell": {
     "title": "Shamanic Divers",
     "subtitle": "Unsere neue Website ist im Aufbau. Schreiben Sie uns auf WhatsApp, um Ihren Tauchgang zu planen."
+  },
+  "highlights": {
+    "halocline": "Halokline",
+    "hydrogen_sulfide_cloud": "Schwefelwasserstoff-Wolke",
+    "light_beams": "Lichtstrahlen",
+    "microalgae_light": "Lichteffekt durch Mikroalgen im Sommer",
+    "mangrove_light": "Lichtspiele der Mangroven",
+    "clear_water": "Kristallklares Wasser",
+    "formations": "Stalaktiten, Stalagmiten und Säulen",
+    "fossils": "Fossilien",
+    "bat_cave": "Fledermaushöhle",
+    "geology": "Unterirdische Geologie",
+    "sac_actun_system": "Sac-Actun-System",
+    "connected_cenotes": "Verbundene Cenoten",
+    "dark_cave_atmosphere": "Dunkle, höhlenartige Atmosphäre",
+    "fallen_trees": "Umgestürzte Bäume",
+    "hells_bells": "Hells-Bells-Formationen",
+    "deep_sinkhole": "Tiefes Einsturzloch",
+    "freshwater_life": "Süßwasserfische und -garnelen",
+    "aquatic_plants": "Wasserpflanzen",
+    "animal_remains": "Tierskelette",
+    "turtles": "Schildkröten",
+    "sharks_rays": "Haie und Rochen",
+    "marine_life": "Meeresleben",
+    "coral_formations": "Korallenformationen",
+    "sponges": "Schwämme und Fächerkorallen",
+    "wall": "Steilwand",
+    "drift_dive": "Strömungstauchgang",
+    "mild_current": "Leichte Strömung",
+    "swim_throughs": "Durchschwimmungen und Tunnel",
+    "cave_passages": "Abwechslungsreiche Gänge und Räume",
+    "cavern_chamber": "Kathedralenartige Kaverne",
+    "coves_crevices": "Buchten und Spalten",
+    "wreck": "Schiffswrack",
+    "photography": "Ideal zum Fotografieren"
+  },
+  "notices": {
+    "cenoteFilming": "Gesetzlich dürfen Guides in Cenoten nicht filmen oder Videos aufnehmen. Filmen ist nur bei Meerestauchgängen möglich."
   }
 }

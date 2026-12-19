@@ -8,9 +8,11 @@ sort_order: 210
 summary:
   en: Coral pinnacles, arches and open swim-throughs on the Palancar reef, with mild current and good visibility.
 highlights:
-  - Coral pinnacles and swim-throughs
-  - Sea fans and sponges
-  - Mild current
+  - coral_formations
+  - swim_throughs
+  - sponges
+  - mild_current
+# Former free-text highlights (kept for the description pass): Coral pinnacles and swim-throughs; Sea fans and sponges; Mild current
 verification_status: researched
 publish: false
 source_urls:

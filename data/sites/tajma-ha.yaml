@@ -10,9 +10,10 @@ summary:
     Popular cavern with a clear halocline and midday light shafts in the warmer months. Links to two neighbouring
     cenotes.
 highlights:
-  - Halocline
-  - Light shafts (roughly March to September)
-  - Connected cenotes (Sugar Bowl and Esmeralda)
+  - halocline
+  - light_beams
+  - connected_cenotes
+# Former free-text highlights (kept for the description pass): Halocline; Light shafts (roughly March to September); Connected cenotes (Sugar Bowl and Esmeralda)
 verification_status: researched
 publish: false
 source_urls:

@@ -10,10 +10,12 @@ summary:
     Wide, light-filled cavern system connected to Kukulkan, with beams of light, a halocline and fossils. Cavern
     route only.
 highlights:
-  - Light beams
-  - Halocline
-  - Fossils and large formations
-  - Two connected cenotes (Chac Mool and Kukulkan)
+  - light_beams
+  - halocline
+  - fossils
+  - formations
+  - connected_cenotes
+# Former free-text highlights (kept for the description pass): Light beams; Halocline; Fossils and large formations; Two connected cenotes (Chac Mool and Kukulkan)
 verification_status: researched
 publish: false
 source_urls:

@@ -8,9 +8,11 @@ sort_order: 250
 summary:
   en: Photogenic reef ridge with coves and crevices, nurse sharks and turtles. Can also be dived along the wall.
 highlights:
-  - Coves and crevices
-  - Nurse sharks and turtles
-  - Good for photography
+  - coves_crevices
+  - sharks_rays
+  - turtles
+  - photography
+# Former free-text highlights (kept for the description pass): Coves and crevices; Nurse sharks and turtles; Good for photography
 verification_status: researched
 publish: false
 source_urls:

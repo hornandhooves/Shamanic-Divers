@@ -8,9 +8,10 @@ sort_order: 220
 summary:
   en: Multi-level drift dive through coral tunnels and swim-throughs in the middle of the Palancar reef.
 highlights:
-  - Coral tunnels and swim-throughs
-  - Large coral structures
-  - Drift dive
+  - swim_throughs
+  - coral_formations
+  - drift_dive
+# Former free-text highlights (kept for the description pass): Coral tunnels and swim-throughs; Large coral structures; Drift dive
 verification_status: researched
 publish: false
 source_urls:

@@ -6,5 +6,43 @@
   "shell": {
     "title": "Shamanic Divers",
     "subtitle": "Our new site is being built. Message us on WhatsApp to plan your dive."
+  },
+  "highlights": {
+    "halocline": "Halocline",
+    "hydrogen_sulfide_cloud": "Hydrogen sulfide cloud",
+    "light_beams": "Light beams",
+    "microalgae_light": "Summer microalgae light effect",
+    "mangrove_light": "Mangrove light effects",
+    "clear_water": "Crystal-clear water",
+    "formations": "Stalactites, stalagmites and columns",
+    "fossils": "Fossils",
+    "bat_cave": "Bat cave",
+    "geology": "Underground geology",
+    "sac_actun_system": "Sac Actun system",
+    "connected_cenotes": "Connected cenotes",
+    "dark_cave_atmosphere": "Dark, cave-like atmosphere",
+    "fallen_trees": "Fallen trees",
+    "hells_bells": "Hells Bells formations",
+    "deep_sinkhole": "Deep sinkhole",
+    "freshwater_life": "Freshwater fish and shrimp",
+    "aquatic_plants": "Aquatic plants",
+    "animal_remains": "Animal skeletons",
+    "turtles": "Turtles",
+    "sharks_rays": "Sharks and rays",
+    "marine_life": "Marine life",
+    "coral_formations": "Coral formations",
+    "sponges": "Sponges and sea fans",
+    "wall": "Wall dive",
+    "drift_dive": "Drift dive",
+    "mild_current": "Mild current",
+    "swim_throughs": "Swim-throughs and tunnels",
+    "cave_passages": "Varied passages and rooms",
+    "cavern_chamber": "Cathedral cavern",
+    "coves_crevices": "Coves and crevices",
+    "wreck": "Shipwreck",
+    "photography": "Great for photography"
+  },
+  "notices": {
+    "cenoteFilming": "By law, guides cannot film or record video inside cenotes. Filming is possible on ocean dives only."
   }
 }

@@ -6,12 +6,41 @@ min_cert_rank: 2
 sort_order: 80
 summary:
   en: A wide gallery beneath an air-filled bat cave, where light enters through holes in the roof like laser beams in summer.
+  es: "Una amplia galería bajo una cueva de murciélagos llena de aire, donde la luz entra por agujeros en el techo como rayos láser en verano."
+  fr: "Une vaste galerie sous une grotte aux chauves-souris remplie d'air, où la lumière entre par des ouvertures du plafond comme des rayons laser en été."
+  de: "Eine weite Galerie unter einer luftgefüllten Fledermaushöhle, in die im Sommer das Licht wie Laserstrahlen durch Öffnungen in der Decke fällt."
+  ru: "Просторная галерея под заполненной воздухом пещерой летучих мышей: летом свет проникает через отверстия в своде, словно лазерные лучи."
+description:
+  en: >-
+    The cave tour takes the diver from the entrance into a wide gallery beneath an air-filled bat cave. Here the
+    light enters through holes in the roof, penetrating the water like laser rays during the summer months.
+  es: >-
+    El recorrido de cueva lleva al buzo desde la entrada hasta una amplia galería bajo una cueva de murciélagos
+    llena de aire. Aquí la luz entra por agujeros en el techo y atraviesa el agua como rayos láser durante los
+    meses de verano.
+  fr: >-
+    Le parcours en grotte mène le plongeur de l'entrée à une vaste galerie située sous une grotte aux chauves-
+    souris remplie d'air. Ici, la lumière entre par des ouvertures dans le plafond et pénètre l'eau comme des
+    rayons laser pendant les mois d'été.
+  de: >-
+    Die Höhlentour führt den Taucher vom Eingang in eine weite Galerie unter einer luftgefüllten
+    Fledermaushöhle. Hier fällt das Licht durch Öffnungen in der Decke und dringt in den Sommermonaten wie
+    Laserstrahlen ins Wasser.
+  ru: >-
+    Маршрут по пещере ведёт дайвера от входа в просторную галерею под заполненной воздухом пещерой летучих
+    мышей. Здесь свет проникает через отверстия в своде и в летние месяцы пронизывает воду, словно лазерные
+    лучи.
 highlights:
-  - Bat cave gallery
-  - Summer light beams
+  - bat_cave
+  - light_beams
+# Former free-text highlights (kept for the description pass): Bat cave gallery; Summer light beams
 requires_buoyancy_check: true
 buoyancy_notice:
   en: Delicate, dark cavern with a sandy bottom that needs good stability. Advanced certification and good buoyancy control are required.
+  es: "Caverna delicada y oscura, con fondo arenoso que exige buena estabilidad. Se requieren certificación avanzada y buen control de flotabilidad."
+  fr: "Caverne délicate et sombre, avec un fond sableux qui demande une bonne stabilité. Un brevet avancé et une bonne maîtrise de la flottabilité sont requis."
+  de: "Empfindliche, dunkle Kaverne mit Sandboden, die gute Stabilität erfordert. Erforderlich sind ein Advanced-Brevet und gute Tarierkontrolle."
+  ru: "Хрупкая тёмная пещера с песчаным дном, требующая хорошей устойчивости. Необходимы сертификат Advanced и хороший контроль плавучести."
 verification_status: brochure
 publish: true
 validation_notes: >-

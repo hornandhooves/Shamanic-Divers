@@ -8,9 +8,11 @@ sort_order: 130
 summary:
   en: Large open pool in the jungle with a cavern area, light beams and varied passages. Often used for courses.
 highlights:
-  - Light beams
-  - Freshwater fish and turtles
-  - Varied passages and rooms
+  - light_beams
+  - freshwater_life
+  - turtles
+  - cave_passages
+# Former free-text highlights (kept for the description pass): Light beams; Freshwater fish and turtles; Varied passages and rooms
 verification_status: researched
 publish: false
 source_urls:

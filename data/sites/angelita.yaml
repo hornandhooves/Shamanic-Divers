@@ -7,10 +7,51 @@ max_depth_m: 55
 sort_order: 50
 summary:
   en: One of the most unusual dives in the world, with a sulfur cloud and a fallen-tree island. Advanced divers only.
+  es: "Una de las inmersiones más inusuales del mundo, con una nube de azufre y una isla de árboles caídos. Solo para buzos avanzados."
+  fr: "L'une des plongées les plus insolites au monde, avec un nuage de soufre et une île d'arbres tombés. Réservée aux plongeurs avancés."
+  de: "Einer der ungewöhnlichsten Tauchgänge der Welt, mit Schwefelwolke und einer Insel aus umgestürzten Bäumen. Nur für fortgeschrittene Taucher."
+  ru: "Одно из самых необычных погружений в мире: сернистое облако и остров из упавших деревьев. Только для продвинутых дайверов."
+description:
+  en: >-
+    One of the two deep cenotes in Tulum that only advanced divers can visit. The cenote is 55 meters deep and
+    diving takes place above 35 meters. It is unique: at 30 meters there is an amazing hydrogen sulfide cloud
+    about 3 meters thick, and the halocline is also at 30 meters. Because of these conditions Angelita is one of
+    the most bizarre dives you can do in your life. You will find fallen trees inside the cenote that stand out
+    among the sulfur cloud, as well as a small island of branches and voodoo dolls that have been there for some
+    time.
+  es: >-
+    Uno de los dos cenotes profundos de Tulum que solo pueden visitar buzos avanzados. El cenote tiene 55 metros
+    de profundidad y la inmersión se realiza por encima de los 35 metros. Es único: a 30 metros hay una
+    asombrosa nube de sulfuro de hidrógeno de unos 3 metros de grosor, y la haloclina también está a 30 metros.
+    Por estas condiciones, Angelita es una de las inmersiones más extrañas que puedes hacer en la vida.
+    Encontrarás árboles caídos dentro del cenote que sobresalen de la nube de azufre, así como una pequeña isla
+    de ramas y muñecas vudú que llevan allí algún tiempo.
+  fr: >-
+    L'un des deux cénotes profonds de Tulum, réservés aux plongeurs avancés. Le cénote atteint 55 mètres de
+    profondeur et la plongée se déroule au-dessus de 35 mètres. Il est unique : à 30 mètres se trouve un
+    étonnant nuage de sulfure d'hydrogène d'environ 3 mètres d'épaisseur, et l'halocline se situe elle aussi à
+    30 mètres. Grâce à ces conditions, Angelita est l'une des plongées les plus étranges que l'on puisse faire
+    dans sa vie. Vous y trouverez des arbres tombés qui émergent du nuage de soufre, ainsi qu'une petite île de
+    branches et de poupées vaudou qui sont là depuis un certain temps.
+  de: >-
+    Eine der beiden tiefen Cenoten von Tulum, die nur fortgeschrittene Taucher besuchen dürfen. Die Cenote ist
+    55 Meter tief, getaucht wird oberhalb von 35 Metern. Sie ist einzigartig: In 30 Metern Tiefe liegt eine
+    erstaunliche Schwefelwasserstoff-Wolke von etwa 3 Metern Dicke, und auch die Halokline liegt bei 30 Metern.
+    Wegen dieser Bedingungen ist Angelita einer der bizarrsten Tauchgänge, die man im Leben machen kann. Sie
+    finden umgestürzte Bäume in der Cenote, die aus der Schwefelwolke herausragen, sowie eine kleine Insel aus
+    Ästen und Voodoo-Puppen, die schon seit einiger Zeit dort liegt.
+  ru: >-
+    Один из двух глубоких сеноте Тулума, доступных только продвинутым дайверам. Глубина сеноте — 55 метров,
+    погружения проходят выше 35 метров. Он уникален: на глубине 30 метров находится удивительное облако
+    сероводорода толщиной около 3 метров, и галоклин тоже расположен на 30 метрах. Из-за этих условий Angelita —
+    одно из самых странных погружений, которые можно совершить в жизни. Вы увидите упавшие деревья, которые
+    выступают из сернистого облака, а также небольшой остров из веток и кукол вуду, которые лежат здесь уже
+    некоторое время.
 highlights:
-  - Hydrogen sulfide cloud about 3 m thick at 30 m
-  - Halocline at 30 m
-  - Fallen trees rising through the cloud
+  - hydrogen_sulfide_cloud
+  - halocline
+  - fallen_trees
+# Former free-text highlights (kept for the description pass): Hydrogen sulfide cloud about 3 m thick at 30 m; Halocline at 30 m; Fallen trees rising through the cloud
 verification_status: brochure
 publish: true
 validation_notes: >-
