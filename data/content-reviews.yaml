@@ -1,4 +1,154 @@
 # Native-speaker sign-offs for localized content (SDW-28).
-# Add one entry per record and locale after review. `hash` comes from `pnpm ingest --review-report`;
-# any later edit to that locale's text makes the sign-off stale.
-reviews: []
+# Add entries with: pnpm ingest --sign-off=<locale> --reviewer="Name" after the text was reviewed.
+# `hash` fingerprints that locale's text; any later edit makes the sign-off stale.
+reviews:
+  - key: add_on:dive_computer
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 10d57789caf3be71
+  - key: add_on:gopro
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 19161ab99940da77
+  - key: package:adv-angelita-carwash
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 05a3c96654ccee0a
+  - key: package:adv-angelita-casa-cenote
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 3837a40985af60bc
+  - key: package:adv-angelita-dreamgate
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 70c43d83cd90acc8
+  - key: package:adv-pit-dos-ojos
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 411ed09ddf4483b8
+  - key: package:adv-pit-dos-ojos-3t
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 33c133f7dbd2377a
+  - key: package:adv-pit-dreamgate
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 6162d5279244ceeb
+  - key: package:adv-pit-taak-bi-ha
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: df41c85fd00254c6
+  - key: package:adv-pit-taak-bi-luum
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 147b075b15a18ccc
+  - key: package:adv-taak-bi-ha-dreamgate
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 9e3ba5f9509bb8b2
+  - key: package:adv-taak-bi-luum-dreamgate
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: d20782258d5c4cba
+  - key: package:adv-taak-bi-luum-taak-bi-ha
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: fb33a814d6253d47
+  - key: package:first-casa-cenote
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 33aa27d3bf4305b4
+  - key: package:first-casa-cenote-reef
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: fa553ae84ee5da34
+  - key: package:ow-casa-cenote-carwash
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 1ca92c8249d665b0
+  - key: package:ow-casa-cenote-dos-ojos
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: f5741dde57a2e6ed
+  - key: package:ow-casa-cenote-dos-ojos-3t
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 3a4b9eb95d0554b9
+  - key: package:ow-casa-cenote-reef
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: fa553ae84ee5da34
+  - key: package:ow-dos-ojos
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: f4f326795d7d80ca
+  - key: package:ow-reef
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: fd47c12f30561c69
+  - key: site:angelita
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 7289e05a3da06c08
+  - key: site:carwash
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 6343dbd398ec65fc
+  - key: site:casa-cenote
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 2af6649766dbe2a6
+  - key: site:dos-ojos
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 23e7e35243d07e1d
+  - key: site:dreamgate
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: fee5e0219c21e38b
+  - key: site:taak-bi-ha
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: b497c449dd2b3af4
+  - key: site:taak-bi-luum
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 49792ba0b24fd289
+  - key: site:the-pit
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: 1eec51e0a7063dc5
+  - key: site:tulum-reef
+    locale: es
+    reviewer: Carlos
+    date: 2026-12-19
+    hash: c4b8a8a9f88f68ab
