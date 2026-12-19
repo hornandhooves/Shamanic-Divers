@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { HIGHLIGHT_CODES } from "../lib/content/highlights.js";
+
 /**
  * Zones are data (the `zones` table, ADR 0006), so files only need a well-formed code. The loader checks that
  * every referenced zone exists. Site types and statuses mirror the Postgres enums in supabase/migrations.
@@ -58,7 +60,7 @@ export const SiteFile = z
     max_depth_m: z.number().positive().max(999.9).optional(),
     summary: LocalizedText,
     description: LocalizedText.optional(),
-    highlights: z.array(z.string().min(1)).default([]),
+    highlights: z.array(z.enum(HIGHLIGHT_CODES)).default([]),
     requires_buoyancy_check: z.boolean().default(false),
     buoyancy_notice: LocalizedText.optional(),
     sort_order: z.number().int().default(0),

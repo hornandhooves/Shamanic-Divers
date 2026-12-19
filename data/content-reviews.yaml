@@ -1,0 +1,4 @@
+# Native-speaker sign-offs for localized content (SDW-28).
+# Add one entry per record and locale after review. `hash` comes from `pnpm ingest --review-report`;
+# any later edit to that locale's text makes the sign-off stale.
+reviews: []

@@ -6,5 +6,43 @@
   "shell": {
     "title": "Shamanic Divers",
     "subtitle": "Notre nouveau site est en construction. Écrivez-nous sur WhatsApp pour organiser votre plongée."
+  },
+  "highlights": {
+    "halocline": "Halocline",
+    "hydrogen_sulfide_cloud": "Nuage de sulfure d'hydrogène",
+    "light_beams": "Rayons de lumière",
+    "microalgae_light": "Effet de lumière des microalgues en été",
+    "mangrove_light": "Jeux de lumière de la mangrove",
+    "clear_water": "Eau cristalline",
+    "formations": "Stalactites, stalagmites et colonnes",
+    "fossils": "Fossiles",
+    "bat_cave": "Grotte aux chauves-souris",
+    "geology": "Géologie souterraine",
+    "sac_actun_system": "Système Sac Actun",
+    "connected_cenotes": "Cénotes reliés",
+    "dark_cave_atmosphere": "Ambiance sombre, proche d'une grotte",
+    "fallen_trees": "Arbres tombés",
+    "hells_bells": "Formations Hells Bells",
+    "deep_sinkhole": "Gouffre profond",
+    "freshwater_life": "Poissons et crevettes d'eau douce",
+    "aquatic_plants": "Plantes aquatiques",
+    "animal_remains": "Squelettes d'animaux",
+    "turtles": "Tortues",
+    "sharks_rays": "Requins et raies",
+    "marine_life": "Vie marine",
+    "coral_formations": "Formations coralliennes",
+    "sponges": "Éponges et gorgones",
+    "wall": "Tombant",
+    "drift_dive": "Plongée en dérive",
+    "mild_current": "Courant léger",
+    "swim_throughs": "Passages et tunnels",
+    "cave_passages": "Passages et salles variés",
+    "cavern_chamber": "Caverne cathédrale",
+    "coves_crevices": "Criques et crevasses",
+    "wreck": "Épave",
+    "photography": "Idéal pour la photographie"
+  },
+  "notices": {
+    "cenoteFilming": "Par la loi, les guides ne peuvent pas filmer ni enregistrer de vidéo dans les cénotes. Le tournage n'est possible que lors des plongées en mer."
   }
 }

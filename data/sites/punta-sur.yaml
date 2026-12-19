@@ -10,10 +10,12 @@ summary:
     Deep wall at the southern tip with tunnels and the Devil's Throat swim-through. Strong current. Advanced divers
     only.
 highlights:
-  - Devil's Throat swim-through
-  - Deep wall and tunnels
-  - Cathedral cavern
-  - Eagle rays and turtles
+  - swim_throughs
+  - wall
+  - cavern_chamber
+  - sharks_rays
+  - turtles
+# Former free-text highlights (kept for the description pass): Devil's Throat swim-through; Deep wall and tunnels; Cathedral cavern; Eagle rays and turtles
 verification_status: researched
 publish: false
 source_urls:

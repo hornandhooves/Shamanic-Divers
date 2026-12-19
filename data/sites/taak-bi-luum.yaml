@@ -6,11 +6,36 @@ min_cert_rank: 2
 sort_order: 70
 summary:
   en: Little-known, very dark cenote that feels close to a cave, with charm inside and out.
+  es: "Cenote poco conocido y muy oscuro, casi una cueva, con encanto por dentro y por fuera."
+  fr: "Cénote méconnu, très sombre, proche d'une grotte, plein de charme à l'intérieur comme à l'extérieur."
+  de: "Wenig bekannte, sehr dunkle Cenote, die fast wie eine Höhle wirkt, mit Charme drinnen wie draußen."
+  ru: "Малоизвестный, очень тёмный сеноте, почти пещера, с очарованием внутри и снаружи."
+description:
+  en: >-
+    This cenote is almost unknown to tourists. It is very close to being inside a cave, very dark but with charm
+    both inside and out.
+  es: >-
+    Este cenote es casi desconocido para los turistas. Está muy cerca de ser una cueva, muy oscuro pero con
+    encanto, tanto por dentro como por fuera.
+  fr: >-
+    Ce cénote est presque inconnu des touristes. Il est presque une grotte, très sombre mais plein de charme, à
+    l'intérieur comme à l'extérieur.
+  de: >-
+    Diese Cenote ist bei Touristen fast unbekannt. Sie ist beinahe eine Höhle, sehr dunkel, aber mit Charme –
+    drinnen wie draußen.
+  ru: >-
+    Этот сеноте почти неизвестен туристам. Он очень близок к пещере — тёмный, но с особым очарованием как
+    внутри, так и снаружи.
 highlights:
-  - Dark, cave-like atmosphere
+  - dark_cave_atmosphere
+# Former free-text highlights (kept for the description pass): Dark, cave-like atmosphere
 requires_buoyancy_check: true
 buoyancy_notice:
   en: Dark, near-cave environment with a sandy bottom that needs good stability. Advanced certification and good buoyancy control are required.
+  es: "Entorno oscuro, casi de cueva, con fondo arenoso que exige buena estabilidad. Se requieren certificación avanzada y buen control de flotabilidad."
+  fr: "Environnement sombre, proche d'une grotte, avec un fond sableux qui demande une bonne stabilité. Un brevet avancé et une bonne maîtrise de la flottabilité sont requis."
+  de: "Dunkle, beinahe höhlenartige Umgebung mit Sandboden, die gute Stabilität erfordert. Erforderlich sind ein Advanced-Brevet und gute Tarierkontrolle."
+  ru: "Тёмная среда, близкая к пещере, с песчаным дном, требующая хорошей устойчивости. Необходимы сертификат Advanced и хороший контроль плавучести."
 verification_status: brochure
 publish: true
 validation_notes: >-

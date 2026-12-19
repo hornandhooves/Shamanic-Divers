@@ -7,12 +7,52 @@ max_depth_m: 9
 sort_order: 60
 summary:
   en: Part of the Sac Actun system and one of the most decorated caverns in the area, with fragile formations.
+  es: "Parte del sistema Sac Actun y una de las cavernas más decoradas de la zona, con formaciones frágiles."
+  fr: "Fait partie du système Sac Actun et compte parmi les cavernes les plus décorées de la région, aux formations fragiles."
+  de: "Teil des Sac-Actun-Systems und eine der am reichsten geschmückten Kavernen der Gegend, mit zerbrechlichen Formationen."
+  ru: "Часть системы Сак-Актун и одна из самых богато украшенных пещер района, с хрупкими образованиями."
+description:
+  en: >-
+    Dreamgate is part of the Sac Actun system, one of the largest in the world. Its maximum depth is 9 meters
+    and it is one of the most decorated caverns in the area. We prefer to visit it once you have dived with us
+    once or twice, because adequate buoyancy must be demonstrated and the Divemaster must give approval to go.
+    It is a very delicate environment and the rock formations (stalactites, stalagmites and columns) are very
+    fragile.
+  es: >-
+    Dreamgate forma parte del sistema Sac Actun, uno de los más grandes del mundo. Su profundidad máxima es de 9
+    metros y es una de las cavernas más decoradas de la zona. Preferimos visitarlo cuando ya has buceado con
+    nosotros una o dos veces, porque es necesario demostrar una flotabilidad adecuada y el Divemaster debe dar
+    su aprobación. Es un entorno muy delicado y las formaciones rocosas (estalactitas, estalagmitas y columnas)
+    son muy frágiles.
+  fr: >-
+    Dreamgate fait partie du système Sac Actun, l'un des plus grands au monde. Sa profondeur maximale est de 9
+    mètres et c'est l'une des cavernes les plus décorées de la région. Nous préférons la visiter une fois que
+    vous avez plongé une ou deux fois avec nous, car une flottabilité adéquate doit être démontrée et le
+    Divemaster doit donner son accord. C'est un environnement très délicat et les formations rocheuses
+    (stalactites, stalagmites et colonnes) sont très fragiles.
+  de: >-
+    Dreamgate gehört zum Sac-Actun-System, einem der größten der Welt. Die maximale Tiefe beträgt 9 Meter, und
+    es ist eine der am reichsten geschmückten Kavernen der Gegend. Wir tauchen hier am liebsten erst, nachdem
+    Sie ein- oder zweimal mit uns getaucht sind, denn eine angemessene Tarierung muss nachgewiesen werden und
+    der Divemaster muss die Freigabe erteilen. Es ist eine sehr empfindliche Umgebung, und die Felsformationen
+    (Stalaktiten, Stalagmiten und Säulen) sind sehr zerbrechlich.
+  ru: >-
+    Dreamgate входит в систему Сак-Актун — одну из крупнейших в мире. Максимальная глубина — 9 метров, это одна
+    из самых богато украшенных пещер в районе. Мы предпочитаем посещать её после того, как вы нырнёте с нами
+    один-два раза: необходимо продемонстрировать достаточный контроль плавучести, а дайвмастер должен дать
+    разрешение. Это очень хрупкая среда, а скальные образования (сталактиты, сталагмиты и колонны) очень
+    непрочные.
 highlights:
-  - Stalactites, stalagmites and columns
-  - Sac Actun system
+  - formations
+  - sac_actun_system
+# Former free-text highlights (kept for the description pass): Stalactites, stalagmites and columns; Sac Actun system
 requires_buoyancy_check: true
 buoyancy_notice:
   en: Very delicate environment. Divers must demonstrate good buoyancy control and the Divemaster must approve the dive. We recommend booking it after one or two dives with us.
+  es: "Entorno muy delicado. Los buzos deben demostrar un buen control de flotabilidad y el Divemaster debe aprobar la inmersión. Recomendamos reservarla después de una o dos inmersiones con nosotros."
+  fr: "Environnement très délicat. Les plongeurs doivent démontrer une bonne maîtrise de la flottabilité et le Divemaster doit approuver la plongée. Nous recommandons de la réserver après une ou deux plongées avec nous."
+  de: "Sehr empfindliche Umgebung. Taucher müssen eine gute Tarierkontrolle nachweisen, und der Divemaster muss den Tauchgang freigeben. Wir empfehlen, ihn nach ein bis zwei Tauchgängen mit uns zu buchen."
+  ru: "Очень хрупкая среда. Дайверы должны продемонстрировать хороший контроль плавучести, а дайвмастер — одобрить погружение. Рекомендуем бронировать его после одного-двух погружений с нами."
 verification_status: brochure
 publish: true
 validation_notes: Confirm the buoyancy sign-off process (who approves, and how it is recorded).

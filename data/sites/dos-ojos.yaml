@@ -6,10 +6,48 @@ min_cert_rank: 1
 sort_order: 20
 summary:
   en: Popular, easy-to-read cavern with clear water and stunning geology. Suited to beginners and experienced divers alike.
+  es: "Caverna popular y fácil de recorrer, con agua clara y una geología impresionante. Apta tanto para principiantes como para buzos con experiencia."
+  fr: "Caverne populaire et facile à parcourir, à l'eau claire et à la géologie saisissante. Convient aussi bien aux débutants qu'aux plongeurs expérimentés."
+  de: "Beliebte, übersichtliche Kaverne mit klarem Wasser und beeindruckender Geologie. Geeignet für Anfänger und erfahrene Taucher gleichermaßen."
+  ru: "Популярная пещера с лёгкой навигацией, прозрачной водой и потрясающей геологией. Подходит и новичкам, и опытным дайверам."
+description:
+  en: >-
+    Here you will experience the thrill of swimming alongside fish and freshwater shrimp, with stunning
+    underground geology, all incredibly easy to see through the refreshingly clear water. Take the hidden route
+    to a small cave and, as you break the surface, you will find hundreds of bats in their natural habitat,
+    hovering around the ceiling of the cavern. This all adds up to Dos Ojos being very popular and an awesome
+    place to dive, for both beginners and experienced divers.
+  es: >-
+    Aquí vivirás la emoción de nadar junto a peces y camarones de agua dulce, con una impresionante geología
+    subterránea, todo increíblemente fácil de ver a través del agua clara y refrescante. Sigue la ruta oculta
+    hacia una pequeña cueva y, al salir a la superficie, encontrarás cientos de murciélagos en su hábitat
+    natural, revoloteando alrededor del techo de la caverna. Todo esto hace que Dos Ojos sea muy popular y un
+    lugar estupendo para bucear, tanto para principiantes como para buzos con experiencia.
+  fr: >-
+    Vous vivrez ici le frisson de nager parmi les poissons et les crevettes d'eau douce, au milieu d'une
+    géologie souterraine saisissante, le tout incroyablement facile à observer dans une eau claire et
+    rafraîchissante. Empruntez la route cachée vers une petite grotte et, en émergeant à la surface, vous
+    découvrirez des centaines de chauves-souris dans leur habitat naturel, voltigeant autour du plafond de la
+    caverne. Tout cela fait de Dos Ojos un site très populaire et un endroit formidable pour plonger, aussi bien
+    pour les débutants que pour les plongeurs expérimentés.
+  de: >-
+    Hier erleben Sie den Nervenkitzel, zwischen Fischen und Süßwassergarnelen zu schwimmen, umgeben von
+    beeindruckender unterirdischer Geologie – alles unglaublich gut sichtbar im erfrischend klaren Wasser.
+    Folgen Sie dem verborgenen Weg zu einer kleinen Höhle, und wenn Sie die Wasseroberfläche durchbrechen,
+    finden Sie Hunderte von Fledermäusen in ihrem natürlichen Lebensraum, die unter der Höhlendecke
+    umherflattern. All das macht Dos Ojos sehr beliebt und zu einem großartigen Tauchplatz, sowohl für Anfänger
+    als auch für erfahrene Taucher.
+  ru: >-
+    Здесь вы почувствуете азарт, плывя среди рыб и пресноводных креветок на фоне потрясающей подземной геологии,
+    и всё это отлично видно в удивительно прозрачной свежей воде. Следуйте скрытым маршрутом к небольшой пещере:
+    когда вы поднимете голову над водой, вас ждут сотни летучих мышей в их естественной среде обитания,
+    порхающих под сводом пещеры. Всё это делает Dos Ojos очень популярным и отличным местом для погружений, как
+    для новичков, так и для опытных дайверов.
 highlights:
-  - Fish and freshwater shrimp
-  - Underground geology
-  - Bat cave
+  - freshwater_life
+  - geology
+  - bat_cave
+# Former free-text highlights (kept for the description pass): Fish and freshwater shrimp; Underground geology; Bat cave
 verification_status: brochure
 publish: true
 validation_notes: >-

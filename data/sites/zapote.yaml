@@ -8,9 +8,10 @@ sort_order: 140
 summary:
   en: Deep sinkhole famous for the Hells Bells formations in the sulfide layer. Experienced advanced divers only.
 highlights:
-  - Hells Bells formations
-  - Sulfide layer
-  - Steep descent through an hourglass-shaped sinkhole
+  - hells_bells
+  - hydrogen_sulfide_cloud
+  - deep_sinkhole
+# Former free-text highlights (kept for the description pass): Hells Bells formations; Sulfide layer; Steep descent through an hourglass-shaped sinkhole
 verification_status: researched
 publish: false
 source_urls:

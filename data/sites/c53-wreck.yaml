@@ -10,9 +10,11 @@ summary:
     Former naval minesweeper sunk as an artificial reef, with large openings for safe exploration and plenty of
     marine life.
 highlights:
-  - Large openings for exploration
-  - Glassy sweepers and schooling fish
-  - Corals and sponges growing on the hull
+  - wreck
+  - swim_throughs
+  - marine_life
+  - coral_formations
+# Former free-text highlights (kept for the description pass): Large openings for exploration; Glassy sweepers and schooling fish; Corals and sponges growing on the hull
 verification_status: researched
 publish: false
 source_urls:

@@ -8,9 +8,10 @@ sort_order: 230
 summary:
   en: Horseshoe-shaped notch in the reef wall with large coral heads and giant barrel sponges.
 highlights:
-  - Large coral heads
-  - Giant barrel sponges
-  - Wall dropping into deep blue
+  - coral_formations
+  - sponges
+  - wall
+# Former free-text highlights (kept for the description pass): Large coral heads; Giant barrel sponges; Wall dropping into deep blue
 verification_status: researched
 publish: false
 source_urls:

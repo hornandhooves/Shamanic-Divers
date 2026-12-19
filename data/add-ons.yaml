@@ -2,11 +2,23 @@ add_ons:
   - code: dive_computer
     name:
       en: Dive Computer
+      es: "Computadora de buceo"
+      fr: "Ordinateur de plongée"
+      de: "Tauchcomputer"
+      ru: "Дайв-компьютер"
     price_mxn: 200
   - code: gopro
     name:
       en: GoPro Camera + SD Card
+      es: "Cámara GoPro + tarjeta SD"
+      fr: "Caméra GoPro + carte SD"
+      de: "GoPro-Kamera + SD-Karte"
+      ru: "Камера GoPro + SD-карта"
     description:
       en: Rental camera with special lighting. The SD card is included.
+      es: "Cámara de alquiler con iluminación especial. La tarjeta SD está incluida."
+      fr: "Caméra de location avec éclairage spécial. La carte SD est incluse."
+      de: "Mietkamera mit Spezialbeleuchtung. Die SD-Karte ist inklusive."
+      ru: "Камера напрокат со специальной подсветкой. SD-карта входит в стоимость."
     price_mxn: 250
     requires_filming_notice: true

@@ -7,11 +7,51 @@ max_depth_m: 15
 sort_order: 30
 summary:
   en: Photogenic cenote with rock formations, beautiful light and plenty of life.
+  es: "Cenote fotogénico con formaciones rocosas, una luz hermosa y mucha vida."
+  fr: "Cénote photogénique, avec des formations rocheuses, une belle lumière et une vie foisonnante."
+  de: "Fotogene Cenote mit Felsformationen, wunderschönem Licht und viel Leben."
+  ru: "Фотогеничный сеноте со скальными образованиями, красивым светом и множеством обитателей."
+description:
+  en: >-
+    The depth of this cenote is 15 meters and it has many rock formations such as stalagmites, stalactites and
+    columns. The light that enters the cavern is beautiful, and you can find many aquatic animals and plants, as
+    well as ancient vessels. Sometimes you can see a little crocodile and turtles swimming in the pond. During
+    the summer a cloud of microalgae forms on the surface from the decomposition of plants, which gives an
+    incredible lighting effect during the dive. An excellent place for photography.
+  es: >-
+    La profundidad de este cenote es de 15 metros y tiene muchas formaciones rocosas, como estalagmitas,
+    estalactitas y columnas. La luz que entra en la caverna es hermosa y se pueden encontrar muchos animales y
+    plantas acuáticos, así como antiguas vasijas. A veces se ve un pequeño cocodrilo y tortugas nadando en la
+    poza. Durante el verano se forma en la superficie una nube de microalgas por la descomposición de las
+    plantas, lo que crea un increíble efecto de iluminación durante la inmersión. Un lugar excelente para la
+    fotografía.
+  fr: >-
+    La profondeur de ce cénote est de 15 mètres et il abrite de nombreuses formations rocheuses, comme des
+    stalagmites, des stalactites et des colonnes. La lumière qui pénètre dans la caverne est magnifique, et l'on
+    y trouve de nombreux animaux et plantes aquatiques, ainsi que d'anciens récipients. Parfois, on peut
+    apercevoir un petit crocodile et des tortues nageant dans le bassin. En été, un nuage de microalgues se
+    forme à la surface à cause de la décomposition des plantes, ce qui crée un incroyable effet d'éclairage
+    pendant la plongée. Un endroit excellent pour la photographie.
+  de: >-
+    Die Tiefe dieser Cenote beträgt 15 Meter und sie hat viele Felsformationen wie Stalagmiten, Stalaktiten und
+    Säulen. Das Licht, das in die Kaverne fällt, ist wunderschön, und man findet viele Wassertiere und
+    Wasserpflanzen sowie antike Gefäße. Manchmal sieht man ein kleines Krokodil und Schildkröten im Becken
+    schwimmen. Im Sommer bildet sich an der Oberfläche durch die Zersetzung von Pflanzen eine Wolke aus
+    Mikroalgen, die beim Tauchen einen unglaublichen Lichteffekt erzeugt. Ein hervorragender Ort zum
+    Fotografieren.
+  ru: >-
+    Глубина этого сеноте — 15 метров, здесь много скальных образований: сталагмитов, сталактитов и колонн. Свет,
+    проникающий в пещеру, прекрасен; здесь можно увидеть множество водных животных и растений, а также древние
+    сосуды. Иногда в водоёме можно заметить маленького крокодила и плавающих черепах. Летом на поверхности
+    образуется облако микроводорослей из-за разложения растений, что создаёт невероятный эффект освещения во
+    время погружения. Отличное место для фотосъёмки.
 highlights:
-  - Stalactites, stalagmites and columns
-  - Turtles and aquatic plants
-  - Summer microalgae light effect
-  - Excellent for photography
+  - formations
+  - turtles
+  - aquatic_plants
+  - microalgae_light
+  - photography
+# Former free-text highlights (kept for the description pass): Stalactites, stalagmites and columns; Turtles and aquatic plants; Summer microalgae light effect; Excellent for photography
 verification_status: brochure
 publish: true
 validation_notes: >-

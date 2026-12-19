@@ -7,10 +7,41 @@ max_depth_m: 6
 sort_order: 10
 summary:
   en: Shallow, crystal-clear open cenote beside the sea. The gentlest introduction to diving in Tulum.
+  es: "Cenote abierto, poco profundo y de agua cristalina, junto al mar. La introducción más suave al buceo en Tulum."
+  fr: "Cénote ouvert, peu profond et à l'eau cristalline, au bord de la mer. L'initiation la plus douce à la plongée à Tulum."
+  de: "Flache, kristallklare offene Cenote direkt am Meer. Der sanfteste Einstieg ins Tauchen in Tulum."
+  ru: "Мелкий открытый сеноте с кристально чистой водой рядом с морем. Самое мягкое знакомство с дайвингом в Тулуме."
+description:
+  en: >-
+    The maximum depth of this cenote is 6 meters and the water is crystal clear. After heavy rain there can be a
+    current towards the sea, or acidic rain water may be visible. Together with the shadows of the mangroves, it
+    creates an impressive light effect underwater. Inside the cavern you can see skeletons of turtles, rays and
+    even manatees.
+  es: >-
+    La profundidad máxima de este cenote es de 6 metros y el agua es cristalina. Después de lluvias fuertes
+    puede haber una corriente hacia el mar, o puede verse agua de lluvia ácida. Junto con las sombras de los
+    manglares, crea un impresionante efecto de luz bajo el agua. Dentro de la caverna se pueden ver esqueletos
+    de tortugas, rayas e incluso manatíes.
+  fr: >-
+    La profondeur maximale de ce cénote est de 6 mètres et l'eau y est cristalline. Après de fortes pluies, il
+    peut y avoir un courant vers la mer, ou l'on peut voir de l'eau de pluie acide. Combiné aux ombres des
+    mangroves, cela crée un impressionnant effet de lumière sous l'eau. Dans la caverne, on peut voir des
+    squelettes de tortues, de raies et même de lamantins.
+  de: >-
+    Die maximale Tiefe dieser Cenote beträgt 6 Meter und das Wasser ist kristallklar. Nach starkem Regen kann es
+    eine Strömung zum Meer geben, oder es ist saures Regenwasser zu sehen. Zusammen mit den Schatten der
+    Mangroven entsteht ein beeindruckender Lichteffekt unter Wasser. In der Kaverne sind Skelette von
+    Schildkröten, Rochen und sogar Seekühen zu sehen.
+  ru: >-
+    Максимальная глубина этого сеноте — 6 метров, вода кристально чистая. После сильных дождей здесь может
+    появляться течение в сторону моря, а также можно увидеть кислую дождевую воду. В сочетании с тенями
+    мангровых зарослей это создаёт впечатляющий световой эффект под водой. В пещере можно увидеть скелеты
+    черепах, скатов и даже ламантинов.
 highlights:
-  - Crystal-clear water
-  - Mangrove light effects
-  - Turtle, ray and manatee skeletons
+  - clear_water
+  - mangrove_light
+  - animal_remains
+# Former free-text highlights (kept for the description pass): Crystal-clear water; Mangrove light effects; Turtle, ray and manatee skeletons
 verification_status: brochure
 publish: true
 validation_notes: >-

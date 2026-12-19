@@ -6,5 +6,43 @@
   "shell": {
     "title": "Shamanic Divers",
     "subtitle": "Наш новый сайт в разработке. Напишите нам в WhatsApp, чтобы спланировать погружение."
+  },
+  "highlights": {
+    "halocline": "Галоклин",
+    "hydrogen_sulfide_cloud": "Облако сероводорода",
+    "light_beams": "Лучи света",
+    "microalgae_light": "Световой эффект микроводорослей летом",
+    "mangrove_light": "Игра света в мангровых зарослях",
+    "clear_water": "Кристально чистая вода",
+    "formations": "Сталактиты, сталагмиты и колонны",
+    "fossils": "Окаменелости",
+    "bat_cave": "Пещера летучих мышей",
+    "geology": "Подземная геология",
+    "sac_actun_system": "Система Сак-Актун",
+    "connected_cenotes": "Соединённые сеноты",
+    "dark_cave_atmosphere": "Тёмная, почти пещерная атмосфера",
+    "fallen_trees": "Упавшие деревья",
+    "hells_bells": "Образования Hells Bells",
+    "deep_sinkhole": "Глубокая карстовая воронка",
+    "freshwater_life": "Пресноводные рыбы и креветки",
+    "aquatic_plants": "Водные растения",
+    "animal_remains": "Скелеты животных",
+    "turtles": "Черепахи",
+    "sharks_rays": "Акулы и скаты",
+    "marine_life": "Морская жизнь",
+    "coral_formations": "Коралловые образования",
+    "sponges": "Губки и горгонарии",
+    "wall": "Коралловая стена",
+    "drift_dive": "Дрифт-дайвинг",
+    "mild_current": "Слабое течение",
+    "swim_throughs": "Тоннели и проходы",
+    "cave_passages": "Разнообразные проходы и залы",
+    "cavern_chamber": "Пещера-собор",
+    "coves_crevices": "Бухты и расселины",
+    "wreck": "Затонувший корабль",
+    "photography": "Отлично для фотосъёмки"
+  },
+  "notices": {
+    "cenoteFilming": "По закону гиды не могут снимать видео внутри сеноте. Съёмка возможна только при погружениях в море."
   }
 }

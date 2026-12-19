@@ -5,9 +5,37 @@ site_type: ocean_reef
 min_cert_rank: 0
 sort_order: 90
 summary:
-  en: Shallow Caribbean reef dive off the Tulum coast, with warm water and abundant marine life.
+  en: Shallow Caribbean reef dive off the Tulum coast, with abundant marine life and very good visibility.
+  es: "Inmersión poco profunda en el arrecife caribeño frente a la costa de Tulum, con abundante vida marina y muy buena visibilidad."
+  fr: "Plongée peu profonde sur le récif caribéen au large de Tulum, avec une vie marine abondante et une très bonne visibilité."
+  de: "Flacher Tauchgang am karibischen Riff vor der Küste von Tulum, mit reichem Meeresleben und sehr guter Sicht."
+  ru: "Неглубокое погружение на карибском рифе у побережья Тулума: богатая морская жизнь и очень хорошая видимость."
+description:
+  en: >-
+    After a cenote dive, a boat takes us to the Caribbean reef off the Tulum coast. On the first-dive tour the
+    reef dive lasts about an hour at around 10 meters, with abundant marine life and very good visibility. Reef-
+    only tours are also offered to certified divers.
+  es: >-
+    Tras una inmersión en cenote, una lancha nos lleva al arrecife caribeño frente a la costa de Tulum. En el
+    tour de experiencia de primer buceo, la inmersión en el arrecife dura aproximadamente una hora a unos 10
+    metros, con abundante vida marina y muy buena visibilidad. También ofrecemos tours solo de arrecife para
+    buzos certificados.
+  fr: >-
+    Après une plongée en cénote, un bateau nous emmène au récif caribéen au large de la côte de Tulum. Lors du
+    baptême de plongée, la plongée sur le récif dure environ une heure, à environ 10 mètres, avec une vie marine
+    abondante et une très bonne visibilité. Des sorties sur le récif seul sont aussi proposées aux plongeurs
+    certifiés.
+  de: >-
+    Nach einem Cenote-Tauchgang bringt uns ein Boot zum karibischen Riff vor der Küste von Tulum. Beim
+    Schnuppertauchen dauert der Riff-Tauchgang etwa eine Stunde in rund 10 Metern Tiefe, mit reichem Meeresleben
+    und sehr guter Sicht. Reine Riff-Touren werden außerdem für zertifizierte Taucher angeboten.
+  ru: >-
+    После погружения в сеноте лодка доставляет нас к карибскому рифу у побережья Тулума. В программе первого
+    погружения погружение на рифе длится около часа на глубине примерно 10 метров, здесь богатая морская жизнь и
+    очень хорошая видимость. Для сертифицированных дайверов также предлагаются туры только на риф.
 highlights:
-  - Caribbean marine life
+  - marine_life
+# Former free-text highlights (kept for the description pass): Caribbean marine life
 verification_status: brochure
 publish: true
 validation_notes: >-

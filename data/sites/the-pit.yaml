@@ -6,10 +6,44 @@ min_cert_rank: 2
 sort_order: 40
 summary:
   en: One of Tulum's two deep cenotes, for advanced divers only. Famous for its halocline, sulfur cloud and light beams.
+  es: "Uno de los dos cenotes profundos de Tulum, solo para buzos avanzados. Famoso por su haloclina, su nube de azufre y sus rayos de luz."
+  fr: "L'un des deux cénotes profonds de Tulum, réservé aux plongeurs avancés. Célèbre pour son halocline, son nuage de soufre et ses rayons de lumière."
+  de: "Eine der beiden tiefen Cenoten von Tulum, nur für fortgeschrittene Taucher. Berühmt für Halokline, Schwefelwolke und Lichtstrahlen."
+  ru: "Один из двух глубоких сеноте Тулума, только для продвинутых дайверов. Известен галоклином, сернистым облаком и лучами света."
+description:
+  en: >-
+    One of the two deep cenotes in Tulum that only advanced divers can visit. Between 12 and 18 meters you can
+    observe the halocline, where fresh water meets salt water. At 30 meters you reach the hydrogen sulfide
+    cloud, and it feels like flying above the clouds. The most beautiful and intriguing part of the dive is the
+    way the light penetrates the cenote, reaching the cloud at 30 meters and illuminating the entire cavern.
+  es: >-
+    Uno de los dos cenotes profundos de Tulum que solo pueden visitar buzos avanzados. Entre 12 y 18 metros se
+    puede observar la haloclina, donde el agua dulce se encuentra con el agua salada. A los 30 metros se llega a
+    la nube de sulfuro de hidrógeno, y se siente como volar sobre las nubes. La parte más hermosa e intrigante
+    de la inmersión es la forma en que la luz penetra en el cenote, llega hasta la nube a 30 metros e ilumina
+    toda la caverna.
+  fr: >-
+    L'un des deux cénotes profonds de Tulum, réservés aux plongeurs avancés. Entre 12 et 18 mètres, on peut
+    observer l'halocline, où l'eau douce rencontre l'eau salée. À 30 mètres, on atteint le nuage de sulfure
+    d'hydrogène, et on a l'impression de voler au-dessus des nuages. Le plus beau et le plus fascinant de la
+    plongée est la façon dont la lumière pénètre dans le cénote, atteint le nuage à 30 mètres et illumine toute
+    la caverne.
+  de: >-
+    Eine der beiden tiefen Cenoten von Tulum, die nur fortgeschrittene Taucher besuchen dürfen. Zwischen 12 und
+    18 Metern lässt sich die Halokline beobachten, wo Süßwasser auf Salzwasser trifft. In 30 Metern erreicht man
+    die Schwefelwasserstoff-Wolke, und es fühlt sich an, als würde man über den Wolken fliegen. Der schönste und
+    faszinierendste Teil des Tauchgangs ist, wie das Licht in die Cenote eindringt, die Wolke in 30 Metern Tiefe
+    erreicht und die gesamte Kaverne erhellt.
+  ru: >-
+    Один из двух глубоких сеноте Тулума, доступных только продвинутым дайверам. На глубине от 12 до 18 метров
+    можно наблюдать галоклин — место, где пресная вода встречается с солёной. На 30 метрах вы достигаете облака
+    сероводорода, и кажется, что вы летите над облаками. Самое красивое и завораживающее в погружении — то, как
+    свет проникает в сеноте, доходит до облака на глубине 30 метров и освещает всю пещеру.
 highlights:
-  - Halocline between 12 and 18 m
-  - Hydrogen sulfide cloud at 30 m
-  - Light beams reaching the cloud
+  - halocline
+  - hydrogen_sulfide_cloud
+  - light_beams
+# Former free-text highlights (kept for the description pass): Halocline between 12 and 18 m; Hydrogen sulfide cloud at 30 m; Light beams reaching the cloud
 verification_status: brochure
 publish: true
 validation_notes: >-
