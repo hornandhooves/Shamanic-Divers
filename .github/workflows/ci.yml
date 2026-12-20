@@ -38,6 +38,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Secrets guard
+        run: scripts/check-secrets.sh
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm exec prettier --check .
